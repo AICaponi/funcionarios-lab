@@ -59,6 +59,22 @@ Os 5 backends leem/escrevem o **mesmo arquivo** `data/empresa.sqlite` (**84 func
 
 **SPA (stack PHP):** login com credenciais de demonstração, dashboard com 6 KPIs + 4 gráficos (Chart.js), listagem com filtros/ordenação/paginação/seleção em lote (checkbox — como no wireframe, “Selecionado”), modal de inclusão/edição com validação e máscaras, CEP → ViaCEP, modal de detalhe com **dependentes (CRUD completo)** e **histórico de auditoria**, lixeira com restauração, auditoria, tema claro/escuro, toasts, estados de carregando/vazio/erro. Extras da stack de referência: exportar CSV, importar CSV (com relatório de erros) e modelo CSV.
 
+## Diagramas animados (GIFs)
+
+Gerados de forma reproduzível por `tools/animacao/build_all.ps1` (cena determinística em HTML/SVG → captura quadro a quadro no Edge headless via DevTools Protocol → GIF com Pillow).
+
+### 1. Fluxo completo de uma requisição — `POST /api/v1/funcionarios`
+
+![Fluxo completo de uma requisição](docs/diagramas/fluxo-requisicao.gif)
+
+### 2. Um contrato, 5 stacks, 1 banco
+
+![Um contrato, 5 stacks, 1 banco](docs/diagramas/multi-stack.gif)
+
+### 3. Ciclo de vida do registro e regras de negócio
+
+![Ciclo de vida do registro](docs/diagramas/ciclo-vida.gif)
+
 ## Estrutura do repositório
 
 ```
@@ -80,6 +96,9 @@ funcionarios-lab/
 │  └─ ui_smoke.js        # smoke da SPA via Edge headless/DevTools Protocol (login, dashboard, lista, busca, seleção, detalhe)
 ├─ infra/             # docker-compose.yml (MySQL, Postgres, Mongo, Redis, Oracle) + init
 ├─ docs/              # apresentacao.md, arquitetura.md, dominio.md, cobertura-conhecimentos.md, ambiente-vm.md
+│  ├─ diagramas/      # fluxo-requisicao.gif, multi-stack.gif, ciclo-vida.gif
+│  └─ screenshots/    # dashboard.png, detalhe-dependentes.png
+├─ tools/animacao/    # animacao.html + capture.js + build_gifs.py + build_all.ps1 (gera os GIFs)
 ├─ .github/workflows/ci.yml # matriz: sobe as 5 stacks e roda o contrato
 └─ data/empresa.sqlite # gerado pelo seed (ignorado no git)
 ```

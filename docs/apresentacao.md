@@ -50,6 +50,8 @@ flowchart LR
 - **Paridade real:** `tests/contract_test.py` roda o mesmo roteiro em qualquer URL base.
 - **Interoperabilidade:** o token vale em todas as stacks e o banco é o mesmo — a SPA troca de backend num select.
 
+![Um contrato, 5 stacks, 1 banco](diagramas/multi-stack.gif)
+
 ---
 
 ## 4. Fluxo de uma requisição (ex.: incluir funcionário)
@@ -61,6 +63,8 @@ flowchart LR
 5. **Trigger** `trg_funcionarios_ai` grava `INSERT` + JSON na tabela `auditoria`.
 6. Resposta `201 { funcionario, mensagem }` → SPA fecha o modal, dispara toast e recarrega a lista.
 7. Qualquer outra stack (Node, Flask, .NET, Java) lê imediatamente o registro criado.
+
+![Fluxo completo de uma requisição](diagramas/fluxo-requisicao.gif)
 
 ---
 
@@ -95,6 +99,8 @@ erDiagram
 - **Dependente:** funcionário, nome, nascimento, parentesco, CPF opcional, PcD, estudante.
 - **Auditoria:** tabela, registro, ação, JSON anterior/novo, usuário, data — alimentada por **triggers no banco** (funciona para qualquer stack).
 - **Views:** `vw_funcionarios_completo` (join + idade + total de dependentes), `vw_headcount_departamento`, `vw_aniversariantes_mes`, `vw_faixa_etaria`.
+
+![Ciclo de vida do registro e regras de negócio](diagramas/ciclo-vida.gif)
 
 ---
 

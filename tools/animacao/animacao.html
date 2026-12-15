@@ -1,0 +1,548 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>funcionarios-lab · diagramas animados</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #070b16; overflow: hidden; }
+  #stage {
+    position: relative; width: 1280px; height: 720px; overflow: hidden; box-sizing: border-box;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: #e2e8f0;
+    background:
+      radial-gradient(900px 480px at 12% 0%, rgba(79, 70, 229, .28), transparent 62%),
+      radial-gradient(820px 480px at 100% 100%, rgba(14, 165, 233, .18), transparent 58%),
+      #0b1020;
+  }
+  .mono { font-family: "Cascadia Mono", Consolas, "Courier New", monospace; }
+
+  /* ---------- header ---------- */
+  .hd { position: absolute; left: 0; top: 0; right: 0; height: 62px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; box-sizing: border-box; border-bottom: 1px solid rgba(148, 163, 184, .12); }
+  .hd-brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 14.5px; width: 262px; }
+  .hd-brand .dots { display: flex; gap: 4px; }
+  .hd-brand .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+  .hd-brand .dots i:nth-child(1) { background: #6366f1; }
+  .hd-brand .dots i:nth-child(2) { background: #0ea5e9; }
+  .hd-brand .dots i:nth-child(3) { background: #22c55e; }
+  .hd-title { text-align: center; line-height: 1.2; }
+  .hd-title b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+  .hd-title span { font-size: 12px; color: #94a3b8; }
+  .hd-chip { width: 262px; text-align: right; }
+  .hd-chip span { display: inline-block; font-family: "Cascadia Mono", Consolas, monospace; font-size: 11px; padding: 5px 11px; border-radius: 999px; background: rgba(56, 189, 248, .12); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, .3); }
+
+  /* ---------- cartões de etapa (fluxo) ---------- */
+  .card2 { position: absolute; border-radius: 14px; background: #0f172a; border: 1.5px solid #24324a; padding: 0 12px; display: flex; gap: 10px; align-items: center; box-sizing: border-box; }
+  .card2 .cnum { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: #1e293b; color: #94a3b8; flex-shrink: 0; }
+  .card2 .ctit { font-weight: 700; font-size: 15.5px; line-height: 1.15; }
+  .card2 .csub { font-family: "Cascadia Mono", Consolas, monospace; font-size: 11.2px; color: #94a3b8; margin-top: 3px; line-height: 1.25; }
+  .card2.pending { opacity: .42; }
+  .card2.active { border-color: #38bdf8; background: linear-gradient(160deg, #132038, #0f172a); box-shadow: 0 0 0 1px rgba(56, 189, 248, .45), 0 0 28px rgba(56, 189, 248, .32); }
+  .card2.active .cnum { background: #0ea5e9; color: #04121f; }
+  .card2.done { border-color: rgba(34, 197, 94, .55); }
+  .card2.done .cnum { background: #16a34a; color: #052e16; }
+
+  /* ---------- painel de detalhe ---------- */
+  .painel { position: absolute; left: 36px; width: 1208px; box-sizing: border-box; border-radius: 16px; background: rgba(9, 14, 28, .82); border: 1px solid #1e293b; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); padding: 18px 24px; display: flex; gap: 24px; }
+  .painel .p-left { flex: 1; min-width: 0; }
+  .p-kicker { font-size: 11px; letter-spacing: .16em; font-weight: 700; color: #38bdf8; margin-bottom: 4px; }
+  .p-title { font-size: 20px; font-weight: 700; margin-bottom: 10px; letter-spacing: -.01em; }
+  .prow { display: flex; gap: 12px; align-items: baseline; margin: 8px 0; font-size: 13.5px; line-height: 1.4; }
+  .pkey { flex: 0 0 92px; font-family: "Cascadia Mono", Consolas, monospace; font-size: 10.5px; font-weight: 700; color: #7dd3fc; letter-spacing: .05em; text-transform: uppercase; text-align: right; padding-top: 1px; }
+  .pval { flex: 1; color: #cbd5e1; }
+  .pval.mono { font-family: "Cascadia Mono", Consolas, monospace; font-size: 12.2px; color: #e2e8f0; line-height: 1.45; }
+  .p-right { flex: 0 0 268px; border-left: 1px solid #1e293b; padding-left: 22px; display: flex; flex-direction: column; justify-content: center; }
+  .p-outlabel { font-size: 27px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
+  .p-outsub { font-family: "Cascadia Mono", Consolas, monospace; font-size: 11.8px; color: #94a3b8; margin-top: 7px; word-break: break-word; line-height: 1.45; }
+  .p-right.green .p-outlabel { color: #4ade80; }
+  .p-right.sky .p-outlabel { color: #38bdf8; }
+  .p-right.red .p-outlabel { color: #f87171; }
+  .p-right.amber .p-outlabel { color: #fbbf24; }
+  .p-right.violet .p-outlabel { color: #a5b4fc; }
+
+  /* ---------- stacks ---------- */
+  .api { position: absolute; border-radius: 14px; background: #0f172a; border: 1.5px solid #24324a; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; box-sizing: border-box; opacity: .42; }
+  .api.active { opacity: 1; border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 0 26px rgba(99, 102, 241, .35); background: linear-gradient(160deg, #131d33, #0f172a); }
+  .api-name { font-weight: 700; font-size: 16px; }
+  .api-sub { font-family: "Cascadia Mono", Consolas, monospace; font-size: 11.3px; color: #94a3b8; margin-top: 3px; }
+  .api-right { display: flex; align-items: center; gap: 8px; }
+  .api-port { font-family: "Cascadia Mono", Consolas, monospace; font-size: 12px; color: #7dd3fc; background: rgba(56, 189, 248, .1); padding: 4px 8px; border-radius: 8px; }
+  .api-badge { font-family: "Cascadia Mono", Consolas, monospace; font-size: 11px; font-weight: 700; color: #4ade80; background: rgba(34, 197, 94, .12); border: 1px solid rgba(34, 197, 94, .3); padding: 4px 8px; border-radius: 8px; }
+  .panelbox { position: absolute; border-radius: 16px; background: #0f172a; border: 1.5px solid #24324a; padding: 15px 16px; box-sizing: border-box; }
+  .panelbox .pb-title { font-weight: 800; font-size: 16px; }
+  .panelbox .pb-sub { font-family: "Cascadia Mono", Consolas, monospace; font-size: 11px; color: #94a3b8; margin-top: 3px; }
+  .panelbox .pb-line { font-family: "Cascadia Mono", Consolas, monospace; font-size: 11.3px; color: #cbd5e1; margin-top: 8px; line-height: 1.35; }
+  .panelbox .pb-line b { color: #7dd3fc; font-weight: 700; }
+  .panelbox.hot { border-color: #38bdf8; box-shadow: 0 0 0 1px rgba(56, 189, 248, .45), 0 0 26px rgba(56, 189, 248, .3); }
+  .tchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tchip { font-family: "Cascadia Mono", Consolas, monospace; font-size: 10.7px; padding: 4px 8px; border-radius: 8px; background: #162033; border: 1px solid #24324a; color: #cbd5e1; }
+  .tchip.hi { background: rgba(99, 102, 241, .2); border-color: rgba(129, 140, 248, .5); color: #c7d2fe; }
+  .p-foot { margin-top: 8px; font-size: 11px; color: #64748b; line-height: 1.4; }
+
+  /* ---------- ciclo de vida ---------- */
+  .node { position: absolute; border-radius: 13px; background: #0f172a; border: 1.5px solid #24324a; display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; opacity: .55; text-align: center; }
+  .node .n-tit { font-weight: 800; font-size: 14.5px; letter-spacing: .02em; }
+  .node .n-tit.mono { font-family: "Cascadia Mono", Consolas, monospace; font-size: 12px; letter-spacing: 0; }
+  .node .n-sub { font-family: "Cascadia Mono", Consolas, monospace; font-size: 10.5px; color: #94a3b8; margin-top: 3px; }
+  .node.active { opacity: 1; border-color: #38bdf8; box-shadow: 0 0 0 1px rgba(56, 189, 248, .45), 0 0 24px rgba(56, 189, 248, .3); background: linear-gradient(160deg, #132038, #0f172a); }
+  .node.active .n-tit { color: #e0f2fe; }
+  .node.bad { opacity: 1; border-color: #f87171; box-shadow: 0 0 0 1px rgba(248, 113, 113, .45), 0 0 24px rgba(248, 113, 113, .3); background: linear-gradient(160deg, #2a1218, #0f172a); }
+  .node.bad .n-tit { color: #fecaca; }
+  .node.startnode { opacity: 1; }
+  .node.startnode.active { border-color: #818cf8; box-shadow: 0 0 0 1px rgba(129, 140, 248, .5), 0 0 24px rgba(129, 140, 248, .35); background: linear-gradient(160deg, #171a3a, #0f172a); }
+  .elabel { position: absolute; font-family: "Cascadia Mono", Consolas, monospace; font-size: 10.5px; color: #94a3b8; background: #0b1020; border: 1px solid #24324a; border-radius: 999px; padding: 3px 9px; text-align: center; box-sizing: border-box; white-space: nowrap; }
+  .elabel.active { color: #e0f2fe; border-color: #38bdf8; background: #0d2135; }
+  .elabel.bad { color: #fecaca; border-color: #f87171; background: #2a1218; }
+  .elabel.ok { color: #bbf7d0; border-color: #22c55e; background: #0d2618; }
+  .elabel.dim { opacity: .35; }
+  .lbl2 b { display: block; font-size: 11px; letter-spacing: .05em; }
+  .lbl2 span { display: block; font-size: 10px; margin-top: 1px; }
+  .rules { position: absolute; border-radius: 16px; background: rgba(9, 14, 28, .82); border: 1px solid #1e293b; padding: 14px 16px; box-sizing: border-box; }
+  .rules .rt { font-weight: 800; font-size: 13px; margin-bottom: 8px; color: #e2e8f0; }
+  .rule { display: flex; gap: 8px; align-items: baseline; font-size: 11.2px; line-height: 1.32; color: #94a3b8; padding: 4px 6px; border-radius: 8px; margin: 1px -6px; }
+  .rule i { font-family: "Cascadia Mono", Consolas, monospace; font-style: normal; font-size: 10px; font-weight: 700; color: #64748b; flex-shrink: 0; }
+  .rule b { font-family: "Cascadia Mono", Consolas, monospace; font-weight: 600; color: #cbd5e1; }
+  .rule.hot { background: rgba(56, 189, 248, .1); color: #e2e8f0; }
+  .rule.hot i, .rule.hot b { color: #7dd3fc; }
+  .depbadge { position: absolute; font-family: "Cascadia Mono", Consolas, monospace; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 4px 11px; box-sizing: border-box; text-align: center; }
+  .depbadge.bad { color: #fecaca; border: 1px solid #f87171; background: #2a1218; }
+  .depbadge.ok { color: #bbf7d0; border: 1px solid #22c55e; background: #0d2618; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+'use strict';
+const NS = 'http://www.w3.org/2000/svg';
+const stage = document.getElementById('stage');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+function svgEl(tag, attrs = {}) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+function headerHtml(titulo, sub, chip) {
+  return `<div class="hd">
+    <div class="hd-brand"><span class="dots"><i></i><i></i><i></i></span> funcionarios-lab</div>
+    <div class="hd-title"><b>${titulo}</b><span>${sub}</span></div>
+    <div class="hd-chip"><span>${chip}</span></div>
+  </div>`;
+}
+function markers() {
+  const mk = (id, cor) => `<marker id="${id}" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="${cor}"/></marker>`;
+  return `<defs>${mk('ar', '#334155')}${mk('arA', '#38bdf8')}${mk('arG', '#22c55e')}${mk('arR', '#f87171')}${mk('arV', '#818cf8')}
+    <filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="4.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+}
+function styleEdge(p, st) {
+  const map = {
+    pending: ['#2a3a55', 2, 'url(#ar)'],
+    active: ['#38bdf8', 3, 'url(#arA)'],
+    done: ['rgba(34,197,94,.6)', 2.2, 'url(#arG)'],
+    bad: ['#f87171', 2.6, 'url(#arR)'],
+    violet: ['#818cf8', 3, 'url(#arV)'],
+  };
+  const [cor, w, m] = map[st] || map.pending;
+  p.setAttribute('stroke', cor); p.setAttribute('stroke-width', w); p.setAttribute('marker-end', m);
+}
+function putPacket(packet, path, prog, cor) {
+  const L = path.getTotalLength();
+  const pt = path.getPointAtLength(L * clamp01(prog));
+  packet.setAttribute('cx', pt.x); packet.setAttribute('cy', pt.y);
+  packet.setAttribute('fill', cor || '#38bdf8'); packet.style.opacity = 1;
+}
+
+/* =====================================================================
+ * CENA 1 — FLUXO COMPLETO DE UMA REQUISIÇÃO (POST /api/v1/funcionarios)
+ * ===================================================================== */
+const FLUXO_STEPS = [
+  { tit: 'SPA · evento', sub: 'app.js → submitFuncionario()',
+    dtit: 'SPA — validação no cliente',
+    rows: [
+      ['app.js', 'submitFuncionario(): lê o formulário, aplica máscaras e valida CPF (dígito verificador), datas e e-mail', true],
+      ['payload', "{ nome, cpf, data_nascimento, email, departamento_id, cargo_id, salario, data_admissao, status }", true],
+      ['regra', 'campo inválido → .is-invalid no input e a requisição nem é enviada'],
+    ], out: 'HTTP POST', outsub: '/api/v1/funcionarios', cls: 'sky' },
+  { tit: 'HTTP request', sub: 'fetch + JWT no header',
+    dtit: 'Requisição HTTP',
+    rows: [
+      ['http', 'POST /api/v1/funcionarios · Content-Type: application/json · Authorization: Bearer <JWT HS256>', true],
+      ['token', "{ sub: 1, nome: 'Administrador', email: 'admin@empresa.local', papel: 'ADMIN', iat, exp: iat + 7200 }", true],
+      ['cors', 'preflight OPTIONS → 204 com Access-Control-Allow-Origin / Headers / Methods'],
+    ], out: 'API :8080', outsub: 'public/index.php', cls: 'violet' },
+  { tit: 'Front controller', sub: 'public/index.php → api_handle()',
+    dtit: 'Roteamento',
+    rows: [
+      ['index.php', "cors() → OPTIONS ? 204 : rota /api/v1/* → api_handle($method, $path)", true],
+      ['match', "POST /funcionarios → require_roles('ADMIN', 'RH')", true],
+      ['erros', 'rota inexistente → 404 { erro } · JSON inválido → 400'],
+    ], out: 'JWT + RBAC', outsub: 'helpers.php', cls: 'violet' },
+  { tit: 'Auth & RBAC', sub: 'auth_user() + require_roles()',
+    dtit: 'Autenticação e autorização',
+    rows: [
+      ['auth_user()', 'confere assinatura HMAC-SHA256(segredo, header.payload) e expiração exp', true],
+      ['require_roles', "papel ∈ { ADMIN, RH } — senão 403; sem token / token inválido → 401", true],
+      ['leitor', 'POST/PUT/DELETE com papel LEITOR → 403 { erro: "Acesso negado para o seu perfil (LEITOR)." }', true],
+    ], out: '401 / 403', outsub: 'se token ou papel falhar', cls: 'amber' },
+  { tit: 'Validação de domínio', sub: 'validar_funcionario()',
+    dtit: 'Regras de negócio',
+    rows: [
+      ['regras', 'CPF válido e único · e-mail válido e único · idade 16–100 · admissão ≤ hoje · salário ≥ 0', true],
+      ['vínculo', 'cargo_id precisa pertencer ao departamento_id · status ∈ {ATIVO, FERIAS, AFASTADO, DESLIGADO}', true],
+      ['erro', '422 { erro: "Erro de validação", detalhes: { campo: "mensagem" } }'],
+    ], out: '422', outsub: 'se qualquer regra falhar', cls: 'amber' },
+  { tit: 'Persistência', sub: 'PDO · prepared statements',
+    dtit: 'Gravação no SQLite',
+    rows: [
+      ['sql', 'INSERT INTO funcionarios(matricula, nome, cpf, data_nascimento, email, departamento_id, cargo_id, salario, ...) VALUES (?, ?, ...)', true],
+      ['matrícula', "id = lastInsertId() → matrícula = 'F' + str_pad(id, 5, '0') → UPDATE funcionarios SET matricula = ? WHERE id = ?", true],
+      ['resposta', '201 Created → { funcionario: { ... }, mensagem: "Funcionário cadastrado com sucesso." }', true],
+    ], out: '201 Created', outsub: 'matrícula F00042', cls: 'green' },
+  { tit: 'Trigger de auditoria', sub: 'trg_funcionarios_ai (SQLite)',
+    dtit: 'Auditoria automática no banco',
+    rows: [
+      ['trigger', "AFTER INSERT ON funcionarios → INSERT INTO auditoria(tabela, registro_id, acao, dados_novos)", true],
+      ['json', "json_object('matricula', NEW.matricula, 'nome', NEW.nome, 'cpf', NEW.cpf, 'status', NEW.status, 'salario', NEW.salario)", true],
+      ['usuário', "SQLite grava 'sistema' (trigger não vê o JWT) · no Oracle: pkg_contexto.usuario_atual", true],
+    ], out: 'auditoria', outsub: 'INSERT + JSON', cls: 'sky' },
+  { tit: 'Resposta & UI', sub: 'SPA atualiza a tela',
+    dtit: 'De volta ao navegador',
+    rows: [
+      ['ui', '201 → toast "Funcionário cadastrado" · modal fecha · onHash(true) recarrega a página atual', true],
+      ['reload', 'GET /funcionarios?pagina=1&ordenar=nome → vw_funcionarios_completo (join + idade + total_dependentes)', true],
+      ['histórico', 'GET /auditoria?tabela=funcionarios&registro_id=42 → timeline no modal de detalhe', true],
+    ], out: 'FIM', outsub: 'fluxo completo em 1 ida e volta', cls: 'violet' },
+];
+
+function buildFluxo() {
+  const xs = [36, 332, 628, 924], y1 = 86, y2 = 280, W = 268, H = 92;
+  const pos = [...xs.map((x) => ({ x, y: y1 })), ...xs.map((x) => ({ x, y: y2 }))];
+  const dEdges = [
+    `M ${xs[0] + W} ${y1 + H / 2} L ${xs[1]} ${y1 + H / 2}`,
+    `M ${xs[1] + W} ${y1 + H / 2} L ${xs[2]} ${y1 + H / 2}`,
+    `M ${xs[2] + W} ${y1 + H / 2} L ${xs[3]} ${y1 + H / 2}`,
+    `M ${xs[3] + W / 2} ${y1 + H} V ${y1 + H + 42} Q ${xs[3] + W / 2} ${y1 + H + 50} ${xs[3] + W / 2 - 8} ${y1 + H + 50} H ${xs[0] + W / 2 + 8} Q ${xs[0] + W / 2} ${y1 + H + 50} ${xs[0] + W / 2} ${y1 + H + 58} V ${y2}`,
+    `M ${xs[0] + W} ${y2 + H / 2} L ${xs[1]} ${y2 + H / 2}`,
+    `M ${xs[1] + W} ${y2 + H / 2} L ${xs[2]} ${y2 + H / 2}`,
+    `M ${xs[2] + W} ${y2 + H / 2} L ${xs[3]} ${y2 + H / 2}`,
+  ];
+  stage.innerHTML = `${headerHtml('Fluxo de uma requisição', 'POST /api/v1/funcionarios · incluir funcionário (ADMIN/RH)', 'visão técnica · ponta a ponta')}
+    <svg id="edges" width="1280" height="720" style="position:absolute;left:0;top:0">${markers()}<g id="paths"></g><g id="packets"></g></svg>
+    <div id="cards"></div>
+    <div id="painel" class="painel" style="top:398px;height:292px"></div>`;
+  const pathsG = $('#paths');
+  const paths = dEdges.map((d, i) => { const p = svgEl('path', { d, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': 2, stroke: '#2a3a55', 'marker-end': 'url(#ar)' }); pathsG.appendChild(p); return p; });
+  const pkG = $('#packets');
+  const packet = svgEl('circle', { r: 6.5, fill: '#38bdf8', filter: 'url(#glow)', opacity: 0 }); pkG.appendChild(packet);
+
+  const cardsG = $('#cards');
+  cardsG.innerHTML = FLUXO_STEPS.map((s, i) => `<div class="card2 pending" id="c${i}" style="left:${pos[i].x}px;top:${pos[i].y}px;width:${W}px;height:${H}px">
+      <div class="cnum">${i + 1}</div><div><div class="ctit">${s.tit}</div><div class="csub">${s.sub}</div></div></div>`).join('');
+  const cards = FLUXO_STEPS.map((_, i) => document.getElementById('c' + i));
+  const painel = $('#painel');
+
+  function rowHtml(r) { return `<div class="prow"><span class="pkey">${r[0]}</span><span class="pval ${r[2] ? 'mono' : ''}">${r[1]}</span></div>`; }
+  function renderPainel(key) {
+    if (key === 'hold') {
+      painel.innerHTML = `<div class="p-left"><div class="p-kicker">RESUMO</div>
+        <div class="p-title">Fluxo concluído — do clique ao banco e de volta</div>
+        ${[['cliente', 'SPA valida (CPF, datas, e-mail) → fetch POST com Authorization: Bearer <JWT>', true],
+           ['api', 'CORS → rota → JWT/RBAC (ADMIN|RH) → validação de domínio → PDO prepared statements', true],
+           ['banco', "INSERT + UPDATE da matrícula; trigger trg_funcionarios_ai grava INSERT na auditoria (JSON)", true],
+           ['resposta', '201 Created → toast, modal fecha, lista recarrega da view vw_funcionarios_completo', true],
+           ['outros erros', '401 sem token · 403 papel inválido · 422 validação · 409 regra de vínculo', true]].map(rowHtml).join('')}
+      </div><div class="p-right green"><div class="p-outlabel">201 Created</div><div class="p-outsub">matrícula F00042 gerada<br>+ registro na auditoria</div></div>`;
+    } else {
+      const i = Number(key.slice(1)); const s = FLUXO_STEPS[i];
+      painel.innerHTML = `<div class="p-left"><div class="p-kicker">ETAPA ${i + 1} / ${FLUXO_STEPS.length}</div>
+        <div class="p-title">${s.dtit}</div>${s.rows.map(rowHtml).join('')}</div>
+        <div class="p-right ${s.cls}"><div class="p-outlabel">${s.out}</div><div class="p-outsub">${s.outsub}</div></div>`;
+    }
+  }
+
+  const D = 1.25, TRAVEL = 0.34, HOLD = 1.6, N = FLUXO_STEPS.length, TOTAL = N * D + HOLD;
+  let lastKey = '';
+  function frame(t) {
+    const hold = t >= N * D;
+    const idx = hold ? N - 1 : Math.floor(t / D);
+    const local = hold ? D : t - idx * D;
+    cards.forEach((c, i) => {
+      const st = hold || i < idx ? 'done' : i === idx ? 'active' : 'pending';
+      c.className = 'card2 ' + st;
+      c.querySelector('.cnum').textContent = st === 'done' ? '✓' : String(i + 1);
+    });
+    paths.forEach((p, e) => {
+      const st = hold || e < idx - 1 ? 'done' : e === idx - 1 ? 'active' : 'pending';
+      styleEdge(p, st);
+    });
+    if (!hold && idx >= 1 && local < TRAVEL + 0.04) putPacket(packet, paths[idx - 1], local / TRAVEL, '#38bdf8');
+    else packet.style.opacity = 0;
+    const key = hold ? 'hold' : 's' + idx;
+    if (key !== lastKey) { renderPainel(key); lastKey = key; }
+    painel.style.opacity = hold ? 1 : (0.55 + 0.45 * clamp01(local / 0.22));
+  }
+  return { duration: TOTAL, frame };
+}
+
+/* =====================================================================
+ * CENA 2 — UM CONTRATO, 5 STACKS, 1 BANCO
+ * ===================================================================== */
+const STACKS = [
+  { nome: 'PHP 8.4', sub: 'PHP puro + PDO SQLite · SPA + Swagger UI', porta: 8080, cor: '#818cf8' },
+  { nome: 'Node.js 26', sub: 'Express 5 + node:sqlite · JWT via crypto', porta: 3001, cor: '#4ade80' },
+  { nome: 'Python 3.13', sub: 'Flask + sqlite3 stdlib · hmac/hashlib', porta: 5000, cor: '#fbbf24' },
+  { nome: 'C# · .NET 8', sub: 'ASP.NET Core 8 minimal API + Microsoft.Data.Sqlite', porta: 5080, cor: '#a78bfa' },
+  { nome: 'Java 21', sub: 'HttpServer (JDK) + sqlite-jdbc + Gson', porta: 7070, cor: '#f97316' },
+];
+
+function buildStacks() {
+  const ys = [82, 170, 258, 346, 434], AH = 76, AX = 400, AW = 490;
+  const dL = [], dR = [];
+  STACKS.forEach((s, i) => {
+    const y = ys[i] + AH / 2;
+    dL.push(`M 292 296 C 345 296, 350 ${y}, ${AX} ${y}`);
+    dR.push(`M ${AX + AW} ${y} C 945 ${y}, 952 296, 1004 296`);
+  });
+  stage.innerHTML = `${headerHtml('Um contrato, 5 stacks, 1 banco', 'a mesma SPA troca de backend no seletor — sem novo login', 'interoperabilidade real')}
+    <svg id="edges" width="1280" height="720" style="position:absolute;left:0;top:0">${markers()}<g id="pathsL"></g><g id="pathsR"></g><g id="packets"></g></svg>
+    <div class="panelbox" id="spa-box" style="left:40px;top:214px;width:252px;height:164px">
+      <div class="pb-title">SPA · app.js</div><div class="pb-sub">Bootstrap 5 · Chart.js · JS puro</div>
+      <div class="pb-line"><b>fetch</b>(API_BASE + '/...')</div>
+      <div class="pb-line">Authorization: <b>Bearer &lt;JWT&gt;</b></div>
+      <div class="pb-line">seletor de backend na sidebar</div>
+    </div>
+    <div id="apis">${STACKS.map((s, i) => `<div class="api" id="api${i}" style="left:${AX}px;top:${ys[i]}px;width:${AW}px;height:${AH}px;--c:${s.cor}">
+        <div><div class="api-name">${s.nome}</div><div class="api-sub">${s.sub}</div></div>
+        <div class="api-right"><span class="api-port">127.0.0.1:${s.porta}</span><span class="api-badge">53/53</span></div></div>`).join('')}</div>
+    <div class="panelbox" id="db-box" style="left:1004px;top:158px;width:236px;height:276px">
+      <div class="pb-title">SQLite compartilhado</div><div class="pb-sub">data/empresa.sqlite</div>
+      <div class="tchips">${['funcionarios', 'dependentes', 'departamentos', 'cargos', 'usuarios', 'auditoria'].map((t) => `<span class="tchip hi">${t}</span>`).join('')}
+        <span class="tchip">vw_funcionarios_completo</span><span class="tchip">4 views</span><span class="tchip">6 triggers</span></div>
+      <div class="p-foot">Mesmas tabelas, views e triggers para todas as stacks. Operações de escrita disparam a auditoria no banco.</div>
+    </div>
+    <div id="painel" class="painel" style="top:548px;height:136px"></div>`;
+
+  const pathsL = dL.map((d) => { const p = svgEl('path', { d, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': 2, stroke: '#2a3a55', 'marker-end': 'url(#ar)' }); $('#pathsL').appendChild(p); return p; });
+  const pathsR = dR.map((d) => { const p = svgEl('path', { d, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': 2, stroke: '#2a3a55', 'marker-end': 'url(#ar)' }); $('#pathsR').appendChild(p); return p; });
+  const packet = svgEl('circle', { r: 6.5, fill: '#38bdf8', filter: 'url(#glow)', opacity: 0 }); $('#packets').appendChild(packet);
+  const apis = STACKS.map((_, i) => document.getElementById('api' + i));
+  const spaBox = $('#spa-box'), dbBox = $('#db-box'), painel = $('#painel');
+  let lastIdx = -1;
+  function renderPainel(i) {
+    const s = STACKS[i];
+    painel.innerHTML = `<div class="p-left"><div class="p-kicker">BACKEND ATIVO ${i + 1} / 5</div>
+      <div class="p-title" style="font-size:18px;margin-bottom:6px">${s.nome} — <span class="mono" style="font-size:14px;color:#7dd3fc">http://127.0.0.1:${s.porta}/api/v1</span></div>
+      <div class="prow" style="margin:5px 0"><span class="pkey">stack</span><span class="pval mono" style="font-size:11.8px">${s.sub}</span></div>
+      <div class="prow" style="margin:5px 0"><span class="pkey">contrato</span><span class="pval mono" style="font-size:11.8px">mesmas rotas /api/v1 · JWT HS256 compartilhado · <b style="color:#4ade80">python tests/contract_test.py → 53/53</b></span></div>
+    </div><div class="p-right" style="flex-basis:230px"><div class="p-outlabel" style="font-size:30px">53/53</div>
+      <div class="p-outsub">verificações de contrato<br>mesma suíte para todas as stacks<br>cross_stack_test.py → 21/21</div></div>`;
+  }
+  const T = 2.2, TOTAL = T * STACKS.length;
+  function frame(t) {
+    const cycle = Math.floor(t / T), i = cycle % STACKS.length, l = t - cycle * T;
+    let edge = null, prog = 0, pcor = '#38bdf8', phase = 0;
+    if (l < 0.35) { phase = 1; edge = pathsL[i]; prog = l / 0.35; }
+    else if (l < 0.70) { phase = 2; edge = pathsR[i]; prog = (l - 0.35) / 0.35; }
+    else if (l < 0.95) { phase = 3; }
+    else if (l < 1.40) { phase = 4; edge = pathsR[i]; prog = (l - 0.95) / 0.45; pcor = '#22c55e'; }
+    else if (l < 1.80) { phase = 5; edge = pathsL[i]; prog = (l - 1.40) / 0.40; pcor = '#22c55e'; }
+    else { phase = 6; }
+    apis.forEach((a, j) => { a.className = 'api' + (j === i ? ' active' : ''); });
+    for (let j = 0; j < STACKS.length; j++) {
+      if (j !== i) { styleEdge(pathsL[j], 'pending'); styleEdge(pathsR[j], 'pending'); continue; }
+      styleEdge(pathsL[j], phase === 1 ? 'active' : (phase === 5 || phase === 6) ? 'done' : phase === 2 || phase === 3 || phase === 4 ? 'active' : 'pending');
+      styleEdge(pathsR[j], phase === 2 ? 'active' : phase === 3 ? 'active' : phase === 4 ? 'done' : (phase === 5 || phase === 6) ? 'done' : 'pending');
+      if (phase === 1) { styleEdge(pathsL[j], 'active'); }
+    }
+    if (edge) putPacket(packet, edge, prog, pcor); else packet.style.opacity = 0;
+    spaBox.className = 'panelbox' + (phase === 1 || phase === 5 || phase === 6 ? ' hot' : '');
+    dbBox.className = 'panelbox' + (phase >= 2 && phase <= 5 ? ' hot' : '');
+    if (i !== lastIdx) { renderPainel(i); lastIdx = i; }
+    painel.style.opacity = 1;
+  }
+  return { duration: TOTAL, frame };
+}
+
+/* =====================================================================
+ * CENA 3 — CICLO DE VIDA DO REGISTRO & REGRAS DE NEGÓCIO
+ * ===================================================================== */
+const ATOS = [
+  { kick: 'AÇÃO 1 / 6', tit: 'Criar funcionário', cls: 'green', out: '201', sub: 'Created · matrícula F00042',
+    rows: [
+      ['http', 'POST /api/v1/funcionarios { nome, cpf, data_nascimento, email, departamento_id, cargo_id, salario, data_admissao }', true],
+      ['banco', "INSERT em funcionarios · trigger BEFORE INSERT gera id e matrícula = 'F' + LPAD(id, 5, '0')", true],
+      ['auditoria', "trg_funcionarios_ai → INSERT { matricula, nome, cpf, email, status, salario } na auditoria", true],
+    ], edges: ['e-start'], t1: 0.55, active: ['n-start', 'n-ativo'], hot: ['r1', 'r6'] },
+  { kick: 'AÇÃO 2 / 6', tit: 'Editar status → FÉRIAS', cls: 'green', out: '200', sub: 'OK · PUT /funcionarios/{id}',
+    rows: [
+      ['http', 'PUT /api/v1/funcionarios/42 { ...campos, status: "FERIAS" } — validação completa re-executada', true],
+      ['banco', "UPDATE funcionarios SET status = 'FERIAS', atualizado_em = datetime('now') WHERE id = 42", true],
+      ['regra', 'se status = DESLIGADO → data_demissao = hoje (se ainda vazia); demais status limpam data_demissao'],
+    ], edges: ['e-ferias'], t1: 0.55, active: ['n-ativo', 'n-ferias'], hot: ['r2', 'r6'] },
+  { kick: 'AÇÃO 3 / 6', tit: 'Tentar excluir com dependente', cls: 'red', out: '409', sub: 'Conflict · { erro, dependentes: 1 }',
+    rows: [
+      ['http', 'DELETE /api/v1/funcionarios/42 — funcionário possui 1 dependente cadastrado', true],
+      ['regra', 'SELECT COUNT(*) FROM dependentes WHERE funcionario_id = 42 → 1 → nada é alterado; excluido_em continua NULL', true],
+      ['resposta', '{ erro: "Não é possível excluir: o funcionário possui 1 dependente(s)...", dependentes: 1 }', true],
+    ], edges: ['e-delete', 'e-sim'], t1: 0.95, active: ['diamond'], bad: ['n-ativo', 'lbl-sim'], dep: '1', hot: ['r3'] },
+  { kick: 'AÇÃO 4 / 6', tit: 'Remover o dependente', cls: 'green', out: '200', sub: 'OK · DELETE /dependentes/{id}',
+    rows: [
+      ['http', 'DELETE /api/v1/dependentes/77 → 200 { mensagem: "Dependente removido com sucesso." }', true],
+      ['banco', 'DELETE FROM dependentes WHERE id = 77 · agora COUNT(*) = 0 para o funcionário 42', true],
+      ['auditoria', "trg_dependentes_ad → INSERT na auditoria com acao = 'DELETE' e JSON do registro removido", true],
+    ], edges: [], active: ['diamond'], dep: '0', hot: ['r3', 'r6'] },
+  { kick: 'AÇÃO 5 / 6', tit: 'Excluir funcionário (soft delete)', cls: 'green', out: '200', sub: 'OK · excluido_em preenchido',
+    rows: [
+      ['http', 'DELETE /api/v1/funcionarios/42 → 200 (agora sem dependentes)', true],
+      ['banco', "UPDATE funcionarios SET excluido_em = datetime('now'), atualizado_em = ... WHERE id = 42", true],
+      ['efeito', 'some da listagem padrão · aparece em GET /funcionarios?excluidos=1 (Lixeira) · PUT bloqueado com 409'],
+    ], edges: ['e-delete', 'e-nao'], t1: 0.95, active: ['n-ativo', 'diamond'], activeEnd: ['n-lixeira'], hot: ['r4', 'r6'] },
+  { kick: 'AÇÃO 6 / 6', tit: 'Restaurar da lixeira', cls: 'green', out: '200', sub: 'OK · excluido_em = NULL',
+    rows: [
+      ['http', 'POST /api/v1/funcionarios/42/restaurar → 200 { funcionario: { ...excluido_em: null } }', true],
+      ['banco', "UPDATE funcionarios SET excluido_em = NULL, atualizado_em = datetime('now') WHERE id = 42", true],
+      ['efeito', 'volta para a listagem padrão · histórico completo preservado na auditoria (INSERT + UPDATEs)'],
+    ], edges: ['e-restaurar'], t1: 0.8, active: ['n-lixeira'], activeEnd: ['n-ativo'], hot: ['r5', 'r6'] },
+];
+
+function buildCiclo() {
+  const dEdges = {
+    'e-start': 'M 226 194 L 330 194',
+    'e-ferias': 'M 490 178 C 524 178, 522 144, 556 144',
+    'e-afastado': 'M 490 194 C 524 194, 522 208, 556 208',
+    'e-desligado': 'M 490 210 C 524 210, 522 272, 556 272',
+    'e-delete': 'M 410 226 L 410 300',
+    'e-sim': 'M 298 344 C 190 344, 190 194, 330 194',
+    'e-nao': 'M 522 344 L 740 344',
+    'e-restaurar': 'M 825 312 C 890 170, 880 74, 710 74 C 540 74, 430 84, 410 162',
+  };
+  stage.innerHTML = `${headerHtml('Ciclo de vida do registro', 'criar → editar → bloquear → remover vínculo → soft delete → restaurar', 'regras de negócio + triggers')}
+    <svg id="edges" width="1280" height="720" style="position:absolute;left:0;top:0">${markers()}
+      <polygon id="diamond" points="410,300 522,344 410,388 298,344" fill="#0f172a" stroke="#24324a" stroke-width="1.5"/>
+      <g id="paths"></g><g id="packets"></g></svg>
+    <div id="dlabel" style="position:absolute;left:300px;top:326px;width:220px;text-align:center;pointer-events:none">
+      <div style="font-weight:800;font-size:13px;letter-spacing:.02em">possui dependentes?</div>
+      <div class="mono" style="font-size:10px;color:#94a3b8;margin-top:2px">COUNT(*) &gt; 0</div></div>
+    <div class="node startnode" id="n-start" style="left:36px;top:164px;width:190px;height:64px"><div class="n-tit mono">POST /funcionarios</div><div class="n-sub">cria registro · 201</div></div>
+    <div class="node state" id="n-ativo" style="left:330px;top:162px;width:160px;height:64px"><div class="n-tit">ATIVO</div><div class="n-sub">status inicial</div></div>
+    <div class="node state" id="n-ferias" style="left:556px;top:118px;width:150px;height:52px"><div class="n-tit">FÉRIAS</div><div class="n-sub">PUT status</div></div>
+    <div class="node state" id="n-afastado" style="left:556px;top:182px;width:150px;height:52px"><div class="n-tit">AFASTADO</div><div class="n-sub">PUT status</div></div>
+    <div class="node state" id="n-desligado" style="left:556px;top:246px;width:150px;height:52px"><div class="n-tit">DESLIGADO</div><div class="n-sub">PUT status</div></div>
+    <div class="node state" id="n-lixeira" style="left:740px;top:312px;width:170px;height:64px"><div class="n-tit">LIXEIRA</div><div class="n-sub">excluido_em ≠ NULL</div></div>
+    <div class="elabel lbl2" id="lbl-sim" style="left:30px;top:238px;width:128px;height:46px;border-radius:12px"><b>SIM</b><span>409 Conflict · volta</span></div>
+    <div class="elabel" id="lbl-nao" style="left:584px;top:330px;width:104px">NÃO → 200</div>
+    <div class="elabel" id="lbl-delete" style="left:264px;top:254px;width:292px">DELETE /funcionarios/{id}</div>
+    <div class="elabel" id="lbl-rest" style="left:566px;top:84px;width:300px">POST /{id}/restaurar → 200</div>
+    <div class="elabel" id="lbl-put" style="left:498px;top:322px;width:1px;height:1px;border:0;padding:0;background:transparent"></div>
+    <div class="depbadge bad" id="depbadge" style="left:252px;top:394px;width:170px;display:none">dependentes = 1</div>
+    <div class="rules" id="rules" style="left:964px;top:86px;width:286px;height:322px">
+      <div class="rt">Regras &amp; efeitos no banco</div>
+      <div class="rule" id="r1"><i>01</i><span><b>matrícula</b> = 'F' + id(5) — trigger BEFORE INSERT</span></div>
+      <div class="rule" id="r2"><i>02</i><span><b>DESLIGADO</b> → data_demissao = hoje (se vazia)</span></div>
+      <div class="rule" id="r3"><i>03</i><span><b>DELETE</b> com dependentes → 409; sem → soft delete</span></div>
+      <div class="rule" id="r4"><i>04</i><span><b>excluido_em</b> marca a lixeira (soft delete)</span></div>
+      <div class="rule" id="r5"><i>05</i><span><b>restaurar</b> = excluido_em NULL (volta à lista)</span></div>
+      <div class="rule" id="r6"><i>06</i><span><b>triggers</b> registram INSERT/UPDATE/DELETE em auditoria (JSON)</span></div>
+      <div class="p-foot" style="margin-top:8px">Mesmas regras nas 5 stacks e no Oracle PL/SQL (PKG_FUNCIONARIO / PKG_DEPENDENTE)</div>
+    </div>
+    <div id="painel" class="painel" style="top:424px;height:266px"></div>`;
+
+  const paths = {};
+  Object.entries(dEdges).forEach(([id, d]) => { const p = svgEl('path', { d, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': 2, stroke: '#2a3a55', 'marker-end': 'url(#ar)' }); $('#paths').appendChild(p); paths[id] = p; });
+  const packet = svgEl('circle', { r: 6.5, fill: '#38bdf8', filter: 'url(#glow)', opacity: 0 }); $('#packets').appendChild(packet);
+  const painel = $('#painel'), diamond = $('#diamond'), depbadge = $('#depbadge');
+  const nodeIds = ['n-start', 'n-ativo', 'n-ferias', 'n-afastado', 'n-desligado', 'n-lixeira'];
+  const nodeEls = Object.fromEntries(nodeIds.map((id) => [id, document.getElementById(id)]));
+  const edgeIds = Object.keys(dEdges);
+  const labels = { 'e-start': null, 'e-ferias': null, 'e-afastado': null, 'e-desligado': null, 'e-delete': 'lbl-delete', 'e-sim': 'lbl-sim', 'e-nao': 'lbl-nao', 'e-restaurar': 'lbl-rest' };
+  const ruleEls = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6'].map((id) => document.getElementById(id));
+  let lastKey = '';
+  function rowHtml(r) { return `<div class="prow"><span class="pkey">${r[0]}</span><span class="pval ${r[2] ? 'mono' : ''}">${r[1]}</span></div>`; }
+  function renderPainel(idx, hold) {
+    if (hold) {
+      painel.innerHTML = `<div class="p-left"><div class="p-kicker">RESUMO</div>
+        <div class="p-title">Ciclo concluído — criar → editar → bloquear → remover vínculo → soft delete → restaurar</div>
+        ${[['regra', 'excluir com dependentes → 409 (nada muda) · sem dependentes → soft delete (excluido_em)', true],
+           ['restaurar', 'POST /funcionarios/{id}/restaurar → 200 · excluido_em = NULL · registro volta para a listagem', true],
+           ['auditoria', 'cada passo gera linha em auditoria via triggers (INSERT/UPDATE/DELETE com JSON) — visível no histórico do detalhe', true],
+           ['paridade', 'as 5 stacks + Oracle PL/SQL implementam exatamente estas regras (contract_test.py 53/53)', true]].map(rowHtml).join('')}
+      </div><div class="p-right green"><div class="p-outlabel" style="font-size:30px">200 OK</div><div class="p-outsub">ciclo completo<br>tudo auditado por triggers</div></div>`;
+    } else {
+      const a = ATOS[idx];
+      painel.innerHTML = `<div class="p-left"><div class="p-kicker">${a.kick}</div><div class="p-title">${a.tit}</div>${a.rows.map(rowHtml).join('')}</div>
+        <div class="p-right ${a.cls}"><div class="p-outlabel">${a.out}</div><div class="p-outsub">${a.sub}</div></div>`;
+    }
+  }
+  const D = 1.7, HOLD = 1.6, TOTAL = ATOS.length * D + HOLD, N = ATOS.length;
+  function frame(t) {
+    const hold = t >= N * D;
+    const idx = hold ? N - 1 : Math.floor(t / D);
+    const local = hold ? D : t - idx * D;
+    const act = ATOS[idx];
+    // nós
+    nodeIds.forEach((id) => { nodeEls[id].className = 'node' + (id === 'n-start' ? ' startnode' : '') + (id.includes('ativo') || id === 'n-ferias' || id === 'n-afastado' || id === 'n-desligado' || id === 'n-lixeira' ? ' state' : ''); });
+    // diamond + labels default
+    diamond.setAttribute('stroke', '#24324a'); diamond.setAttribute('stroke-width', 1.5); diamond.setAttribute('fill', '#0f172a');
+    $('#dlabel').style.color = '#94a3b8';
+    edgeIds.forEach((id) => styleEdge(paths[id], 'pending'));
+    Object.values(labels).forEach((lid) => { if (lid) document.getElementById(lid).className = 'elabel' + (lid === 'lbl-sim' ? ' lbl2' : '') + ' dim'; });
+    ruleEls.forEach((r) => { r.className = 'rule'; });
+    depbadge.style.display = 'none';
+    if (hold) {
+      nodeIds.forEach((id) => { if (id !== 'n-ferias' && id !== 'n-afastado' && id !== 'n-desligado') nodeEls[id].className = 'node' + (id === 'n-start' ? ' startnode' : ' state') + ' active'; });
+      edgeIds.forEach((id) => styleEdge(paths[id], 'done'));
+      ruleEls.forEach((r) => { r.className = 'rule hot'; });
+      packet.style.opacity = 0;
+    } else {
+      // realces
+      const active = act.active || [], bad = act.bad || [], activeEnd = (local >= act.t1 ? (act.activeEnd || []) : []);
+      active.concat(activeEnd).forEach((id) => { if (nodeEls[id]) nodeEls[id].className = nodeEls[id].className + ' active'; });
+      bad.forEach((id) => { if (nodeEls[id]) nodeEls[id].className = nodeEls[id].className + ' bad'; });
+      const isBad = act.cls === 'red';
+      if (active.includes('diamond')) { diamond.setAttribute('stroke', isBad ? '#f87171' : '#38bdf8'); diamond.setAttribute('stroke-width', 2.2); diamond.setAttribute('fill', isBad ? '#2a1014' : '#0e2238'); $('#dlabel').style.color = isBad ? '#fecaca' : '#e0f2fe'; }
+      act.hot.forEach((rid) => { const e = document.getElementById(rid); if (e) e.className = 'rule hot'; });
+      // arestas ativas (com sequência, se houver 2)
+      const es = act.edges || [];
+      if (es.length) {
+        const t1 = act.t1 || 0.6, per = t1 / es.length;
+        let packetEdge = null, prog = 0;
+        es.forEach((eid, k) => {
+          const start = k * per, end = start + per;
+          if (local >= end) styleEdge(paths[eid], isBad && eid === 'e-sim' ? 'bad' : 'done');
+          else if (local >= start) {
+            styleEdge(paths[eid], isBad ? 'bad' : 'active');
+            packetEdge = paths[eid]; prog = (local - start) / per;
+          }
+          if (labels[eid]) document.getElementById(labels[eid]).className = 'elabel' + (eid === 'e-sim' ? ' lbl2' : '') + (local >= start ? (isBad ? ' bad' : ' active') : ' dim');
+          if (eid === 'e-delete' && local >= end && labels[eid]) document.getElementById(labels[eid]).className = 'elabel dim';
+        });
+        if (act.edges.includes('e-nao') && local >= per && labels['e-nao']) document.getElementById(labels['e-nao']).className = 'elabel active';
+        if (act.edges.includes('e-restaurar') && local >= 0) document.getElementById('lbl-rest').className = 'elabel active';
+        if (packetEdge) putPacket(packet, packetEdge, prog, isBad ? '#f87171' : '#38bdf8'); else packet.style.opacity = 0;
+      } else {
+        packet.style.opacity = 0;
+      }
+      // dependentes badge
+      if (act.dep !== undefined) {
+        depbadge.style.display = 'block';
+        if (act.dep === '1') { depbadge.className = 'depbadge bad'; depbadge.textContent = 'dependentes = 1'; }
+        else { const zerou = local >= 0.4; depbadge.className = 'depbadge ' + (zerou ? 'ok' : 'bad'); depbadge.textContent = 'dependentes = ' + (zerou ? '0' : '1'); }
+      }
+      // linha de edição PUT: acende o label das satélites discretamente
+      if (act.edges && act.edges[0] === 'e-ferias') { /* label próprio */ }
+    }
+    const key = hold ? 'hold' : 'a' + idx;
+    if (key !== lastKey) { renderPainel(idx, hold); lastKey = key; }
+    painel.style.opacity = hold ? 1 : (0.6 + 0.4 * clamp01(local / 0.22));
+  }
+  return { duration: TOTAL, frame };
+}
+
+/* ===================================================================== */
+const SCENES = { fluxo: buildFluxo, stacks: buildStacks, ciclo: buildCiclo };
+const params = new URLSearchParams(location.search);
+const sceneName = params.get('scene') || 'fluxo';
+const sc = SCENES[sceneName]();
+window.DURACAO = sc.duration;
+window.setFrame = (t) => { const d = sc.duration; sc.frame(((t % d) + d) % d); };
+window.setFrame(Number(params.get('t') || 0));
+window.PRONTO = true;
+</script>
+</body>
+</html>
