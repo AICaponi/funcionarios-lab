@@ -1,0 +1,28 @@
+# dependências / builds
+node_modules/
+apis/dotnet/bin/
+apis/dotnet/obj/
+apis/java/out/
+apis/java/lib/*.jar
+__pycache__/
+*.pyc
+.venv/
+
+# runtime
+logs/
+*.log
+api.pid
+.env
+
+# banco gerado (recriável com: python scripts/seed.py)
+data/*.sqlite
+data/*.sqlite-journal
+data/*.sqlite-wal
+data/*.sqlite-shm
+
+# IDE / SO
+.vs/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funcionários · funcionarios-lab</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/assets/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<div id="login-view" class="login-wrap">
+  <div class="login-card card border-0 shadow-lg">
+    <div class="card-body p-4 p-md-5">
+      <div class="brand-badge mb-3"><i class="bi bi-people-fill"></i></div>
+      <h1 class="h4 fw-bold mb-1">Gestão de Funcionários</h1>
+      <p class="text-secondary small mb-4">funcionarios-lab · stack de referência <strong>PHP 8.4 + SQLite</strong></p>
+      <form id="login-form" novalidate>
+        <label class="form-label small fw-semibold" for="login-email">E-mail</label>
+        <div class="input-group mb-3">
+          <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input id="login-email" type="email" class="form-control" value="admin@empresa.local" autocomplete="username" required>
+        </div>
+        <label class="form-label small fw-semibold" for="login-senha">Senha</label>
+        <div class="input-group mb-3">
+          <span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <input id="login-senha" type="password" class="form-control" value="Admin@123" autocomplete="current-password" required>
+        </div>
+        <div id="login-erro" class="alert alert-danger py-2 small d-none"></div>
+        <button class="btn btn-primary w-100 py-2 fw-semibold" type="submit" id="login-btn"><i class="bi bi-box-arrow-in-right me-1"></i> Entrar</button>
+      </form>
+      <div class="mt-4 small">
+        <div class="fw-semibold text-secondary mb-2">Credenciais de demonstração</div>
+        <div class="d-flex flex-wrap gap-1">
+          <button type="button" class="btn btn-sm btn-outline-secondary cred" data-email="admin@empresa.local" data-senha="Admin@123">ADMIN</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary cred" data-email="rh@empresa.local" data-senha="Rh@12345">RH</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary cred" data-email="leitor@empresa.local" data-senha="Leitor@123">LEITOR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app-view" class="app-shell d-none">
+  <aside class="sidebar d-flex flex-column">
+    <div class="sidebar-brand">
+      <i class="bi bi-diagram-3-fill"></i>
+      <div>
+        <div class="fw-bold lh-1">Funcionários</div>
+        <small class="text-secondary">lab</small>
+      </div>
+    </div>
+    <nav class="nav flex-column gap-1 mt-4" id="side-nav">
+      <a class="nav-link" href="#/dashboard" data-page="dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a class="nav-link" href="#/funcionarios" data-page="funcionarios"><i class="bi bi-people"></i> Funcionários</a>
+      <a class="nav-link" href="#/lixeira" data-page="lixeira"><i class="bi bi-trash3"></i> Lixeira</a>
+      <a class="nav-link" href="#/auditoria" data-page="auditoria"><i class="bi bi-clock-history"></i> Auditoria</a>
+      <a class="nav-link" href="/docs" target="_blank"><i class="bi bi-braces"></i> API Docs</a>
+    </nav>
+    <div class="mt-auto sidebar-foot">
+      <label class="form-label small text-secondary mb-1" for="backend-select"><i class="bi bi-hdd-network me-1"></i>Backend (mesmo contrato)</label>
+      <select id="backend-select" class="form-select form-select-sm mb-1">
+        <option value="same">PHP 8.4 (esta máquina)</option>
+        <option value="http://127.0.0.1:3001/api/v1">Node.js · Express</option>
+        <option value="http://127.0.0.1:5000/api/v1">Python · Flask</option>
+        <option value="http://127.0.0.1:8000/api/v1">Python · Django</option>
+        <option value="http://127.0.0.1:5080/api/v1">C# · ASP.NET Core</option>
+        <option value="http://127.0.0.1:7070/api/v1">Java 21 · HttpServer</option>
+        <option value="custom">Outro (URL personalizada)…</option>
+      </select>
+      <input id="backend-custom" class="form-control form-control-sm mb-2 d-none" placeholder="http://127.0.0.1:9999/api/v1">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span id="health-pill" class="badge text-bg-secondary">verificando…</span>
+        <button id="theme-toggle" class="btn btn-sm btn-outline-secondary" title="Alternar tema claro/escuro"><i class="bi bi-moon-stars"></i></button>
+      </div>
+      <div class="user-box d-flex align-items-center gap-2">
+        <div class="avatar" id="user-avatar">A</div>
+        <div class="lh-sm small"><div class="fw-semibold" id="user-nome">—</div><div class="text-secondary" id="user-papel">—</div></div>
+        <button id="logout-btn" class="btn btn-sm btn-link ms-auto text-secondary p-0" title="Sair"><i class="bi bi-box-arrow-right fs-5"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar d-flex align-items-center justify-content-between gap-2 flex-wrap">
+      <div>
+        <h1 id="page-title" class="h4 mb-0 fw-bold">Dashboard</h1>
+        <div id="page-sub" class="small text-secondary"></div>
+      </div>
+      <div id="topbar-actions" class="d-flex gap-2 flex-wrap"></div>
+    </header>
+    <div id="page" class="page-content"></div>
+  </main>
+</div>
+
+<!-- ===================== MODAL FUNCIONÁRIO ===================== -->
+<div class="modal fade" id="modal-funcionario" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <form id="form-funcionario" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="titulo-funcionario">Novo funcionário</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-danger py-2 small d-none" id="form-erro-geral"></div>
+          <input type="hidden" id="f-id">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="f-nome">Nome completo *</label>
+              <input id="f-nome" class="form-control" required>
+              <div class="invalid-feedback" data-err="nome"></div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="f-cpf">CPF *</label>
+              <input id="f-cpf" class="form-control" placeholder="000.000.000-00" inputmode="numeric" required>
+              <div class="invalid-feedback" data-err="cpf"></div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="f-data_nascimento">Data de nascimento *</label>
+              <input id="f-data_nascimento" type="date" class="form-control" required>
+              <div class="invalid-feedback" data-err="data_nascimento"></div>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label" for="f-email">E-mail *</label>
+              <input id="f-email" type="email" class="form-control" required>
+              <div class="invalid-feedback" data-err="email"></div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="f-telefone">Telefone</label>
+              <input id="f-telefone" class="form-control">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="f-celular">Celular</label>
+              <input id="f-celular" class="form-control">
+            </div>
+            <div class="col-12">
+              <hr class="my-1">
+              <div class="fw-semibold small text-secondary"><i class="bi bi-geo-alt me-1"></i>Endereço <span class="fw-normal">(o CEP preenche automaticamente via ViaCEP)</span></div>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label" for="f-cep">CEP</label>
+              <input id="f-cep" class="form-control" placeholder="00000-000" inputmode="numeric">
+              <div class="invalid-feedback" data-err="cep"></div>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label" for="f-logradouro">Logradouro</label>
+              <input id="f-logradouro" class="form-control">
+            </div>
+            <div class="col-md-2">
+              <label class="form-label" for="f-numero">Número</label>
+              <input id="f-numero" class="form-control">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="f-complemento">Complemento</label>
+              <input id="f-complemento" class="form-control">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="f-bairro">Bairro</label>
+              <input id="f-bairro" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="f-cidade">Cidade</label>
+              <input id="f-cidade" class="form-control">
+            </div>
+            <div class="col-md-2">
+              <label class="form-label" for="f-uf">UF</label>
+              <input id="f-uf" class="form-control" maxlength="2">
+              <div class="invalid-feedback" data-err="uf"></div>
+            </div>
+            <div class="col-12">
+              <hr class="my-1">
+              <div class="fw-semibold small text-secondary"><i class="bi bi-briefcase me-1"></i>Dados profissionais</div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="f-departamento_id">Departamento *</label>
+              <select id="f-departamento_id" class="form-select" required></select>
+              <div class="invalid-feedback" data-err="departamento_id"></div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="f-cargo_id">Cargo *</label>
+              <select id="f-cargo_id" class="form-select" required></select>
+              <div class="invalid-feedback" data-err="cargo_id"></div>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label" for="f-salario">Salário (R$) *</label>
+              <input id="f-salario" type="number" step="0.01" min="0" class="form-control" required>
+              <div class="invalid-feedback" data-err="salario"></div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="f-data_admissao">Admissão *</label>
+              <input id="f-data_admissao" type="date" class="form-control" required>
+              <div class="invalid-feedback" data-err="data_admissao"></div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="f-status">Status</label>
+              <select id="f-status" class="form-select">
+                <option value="ATIVO">Ativo</option>
+                <option value="FERIAS">Férias</option>
+                <option value="AFASTADO">Afastado</option>
+                <option value="DESLIGADO">Desligado</option>
+              </select>
+            </div>
+            <div class="col-md-9">
+              <label class="form-label" for="f-observacoes">Observações</label>
+              <input id="f-observacoes" class="form-control">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-salvar-funcionario"><i class="bi bi-check2 me-1"></i>Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL DETALHE ===================== -->
+<div class="modal fade" id="modal-detalhe" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Detalhes do funcionário</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body" id="detalhe-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fechar</button>
+        <button type="button" class="btn btn-primary" id="btn-editar-do-detalhe"><i class="bi bi-pencil me-1"></i>Editar funcionário</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL DEPENDENTE ===================== -->
+<div class="modal fade" id="modal-dependente" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="form-dependente" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="titulo-dependente">Novo dependente</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-danger py-2 small d-none" id="dep-erro-geral"></div>
+          <input type="hidden" id="d-id">
+          <input type="hidden" id="d-funcionario_id">
+          <div class="mb-3">
+            <label class="form-label" for="d-nome">Nome completo *</label>
+            <input id="d-nome" class="form-control" required>
+            <div class="invalid-feedback" data-err="nome"></div>
+          </div>
+          <div class="row g-3">
+            <div class="col-6">
+              <label class="form-label" for="d-data_nascimento">Nascimento *</label>
+              <input id="d-data_nascimento" type="date" class="form-control" required>
+              <div class="invalid-feedback" data-err="data_nascimento"></div>
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="d-parentesco">Parentesco *</label>
+              <select id="d-parentesco" class="form-select"></select>
+              <div class="invalid-feedback" data-err="parentesco"></div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="d-cpf">CPF (opcional)</label>
+              <input id="d-cpf" class="form-control" placeholder="000.000.000-00" inputmode="numeric">
+              <div class="invalid-feedback" data-err="cpf"></div>
+            </div>
+            <div class="col-12 d-flex gap-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="d-deficiente">
+                <label class="form-check-label" for="d-deficiente">Pessoa com deficiência</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="d-estudante">
+                <label class="form-check-label" for="d-estudante">Estudante</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary"><i class="bi bi-check2 me-1"></i>Salvar dependente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL CONFIRMAR ===================== -->
+<div class="modal fade" id="modal-confirmar" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="confirmar-titulo">Confirmar</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body" id="confirmar-texto"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="confirmar-ok">Confirmar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

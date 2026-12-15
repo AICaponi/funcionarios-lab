@@ -1,0 +1,304 @@
+openapi: 3.0.3
+info:
+  title: funcionarios-lab API
+  version: 1.0.0
+  description: |
+    Contrato único implementado por TODAS as stacks (PHP 8.4, Node/Express, Python/Flask, C#/ASP.NET Core e Java 21)
+    sobre o mesmo banco SQLite (`data/empresa.sqlite`). Autenticação JWT HS256 (segredo compartilhado) e RBAC
+    ADMIN/RH/LEITOR. A suíte `tests/contract_test.py` valida este contrato em cada stack.
+servers:
+  - url: http://127.0.0.1:8080/api/v1
+    description: PHP 8.4 (stack de referência)
+  - url: http://127.0.0.1:3001/api/v1
+    description: Node.js Express
+  - url: http://127.0.0.1:5000/api/v1
+    description: Python Flask
+  - url: http://127.0.0.1:5080/api/v1
+    description: C# ASP.NET Core 8
+  - url: http://127.0.0.1:7070/api/v1
+    description: Java 21 HttpServer
+security:
+  - bearerAuth: []
+tags:
+  - name: Auth
+  - name: Funcionários
+  - name: Dependentes
+  - name: Relatórios
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer }
+  schemas:
+    Erro:
+      type: object
+      properties:
+        erro: { type: string, example: Erro de validação }
+        detalhes:
+          type: object
+          additionalProperties: { type: string }
+        dependentes: { type: integer, example: 2 }
+    FuncionarioInput:
+      type: object
+      required: [nome, cpf, data_nascimento, email, departamento_id, cargo_id, salario, data_admissao]
+      properties:
+        nome: { type: string, example: Maria Exemplo da Silva }
+        cpf: { type: string, example: "52998224725", description: 11 dígitos (com ou sem máscara), validado por dígito verificador }
+        data_nascimento: { type: string, format: date, example: "1992-05-14" }
+        email: { type: string, format: email, example: maria.exemplo@empresa.local }
+        telefone: { type: string, nullable: true }
+        celular: { type: string, nullable: true }
+        cep: { type: string, nullable: true, example: "01001000" }
+        logradouro: { type: string, nullable: true }
+        numero: { type: string, nullable: true }
+        complemento: { type: string, nullable: true }
+        bairro: { type: string, nullable: true }
+        cidade: { type: string, nullable: true }
+        uf: { type: string, nullable: true, example: SP }
+        departamento_id: { type: integer, example: 1 }
+        cargo_id: { type: integer, example: 1 }
+        salario: { type: number, example: 5250.5 }
+        data_admissao: { type: string, format: date, example: "2024-03-01" }
+        status: { type: string, enum: [ATIVO, FERIAS, AFASTADO, DESLIGADO], default: ATIVO }
+        observacoes: { type: string, nullable: true }
+    Funcionario:
+      allOf:
+        - $ref: '#/components/schemas/FuncionarioInput'
+        - type: object
+          properties:
+            id: { type: integer }
+            matricula: { type: string, example: F00042 }
+            idade: { type: integer }
+            total_dependentes: { type: integer }
+            departamento_nome: { type: string }
+            departamento_sigla: { type: string }
+            cargo_titulo: { type: string }
+            cargo_nivel: { type: string }
+            criado_em: { type: string }
+            atualizado_em: { type: string, nullable: true }
+            excluido_em: { type: string, nullable: true }
+            dependentes:
+              type: array
+              items: { $ref: '#/components/schemas/Dependente' }
+    DependenteInput:
+      type: object
+      required: [nome, data_nascimento, parentesco]
+      properties:
+        nome: { type: string, example: Lucas Exemplo }
+        data_nascimento: { type: string, format: date, example: "2016-08-20" }
+        parentesco: { type: string, enum: [FILHO, FILHA, CONJUGE, COMPANHEIRO, ENTEADO, ENTEADA, PAI, MAE, OUTRO] }
+        cpf: { type: string, nullable: true }
+        deficiente: { type: integer, enum: [0, 1], default: 0 }
+        estudante: { type: integer, enum: [0, 1], default: 0 }
+    Dependente:
+      allOf:
+        - $ref: '#/components/schemas/DependenteInput'
+        - type: object
+          properties:
+            id: { type: integer }
+            funcionario_id: { type: integer }
+            idade: { type: integer }
+            criado_em: { type: string }
+paths:
+  /health:
+    get:
+      summary: Health check (público)
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+                  stack: { type: string, enum: [php, node, flask, dotnet, java] }
+                  versao: { type: string }
+                  banco: { type: string, example: sqlite }
+                  hora: { type: string }
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login (público) — retorna JWT HS256 (validade 2h)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, senha]
+              properties:
+                email: { type: string, example: admin@empresa.local }
+                senha: { type: string, example: "Admin@123" }
+      responses:
+        '200':
+          description: Token + usuário
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token: { type: string }
+                  usuario:
+                    type: object
+                    properties:
+                      id: { type: integer }
+                      nome: { type: string }
+                      email: { type: string }
+                      papel: { type: string, enum: [ADMIN, RH, LEITOR] }
+        '401': { description: Credenciais inválidas, content: { application/json: { schema: { $ref: '#/components/schemas/Erro' } } } }
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Usuário do token
+      responses:
+        '200': { description: OK }
+        '401': { description: Sem token ou token inválido }
+  /departamentos:
+    get:
+      summary: Lista departamentos (com total_funcionarios)
+      responses:
+        '200': { description: OK }
+  /cargos:
+    get:
+      summary: Lista cargos (filtro opcional ?departamento_id=)
+      parameters:
+        - { name: departamento_id, in: query, schema: { type: integer } }
+      responses:
+        '200': { description: OK }
+  /funcionarios:
+    get:
+      tags: [Funcionários]
+      summary: Lista paginada com busca, filtros e ordenação
+      parameters:
+        - { name: busca, in: query, schema: { type: string }, description: nome, CPF (com/sem máscara), e-mail ou matrícula }
+        - { name: departamento_id, in: query, schema: { type: integer } }
+        - { name: cargo_id, in: query, schema: { type: integer } }
+        - { name: status, in: query, schema: { type: string, enum: [ATIVO, FERIAS, AFASTADO, DESLIGADO] } }
+        - { name: idade_min, in: query, schema: { type: integer } }
+        - { name: idade_max, in: query, schema: { type: integer } }
+        - { name: excluidos, in: query, schema: { type: string, enum: ['0', '1'] }, description: '1 = somente lixeira' }
+        - { name: ordenar, in: query, schema: { type: string, enum: [nome, data_nascimento, idade, salario, data_admissao, status, id, matricula], default: nome } }
+        - { name: ordem, in: query, schema: { type: string, enum: [asc, desc], default: asc } }
+        - { name: pagina, in: query, schema: { type: integer, default: 1 } }
+        - { name: por_pagina, in: query, schema: { type: integer, default: 10, maximum: 100 } }
+      responses:
+        '200':
+          description: Lista paginada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  dados: { type: array, items: { $ref: '#/components/schemas/Funcionario' } }
+                  paginacao:
+                    type: object
+                    properties:
+                      pagina: { type: integer }
+                      por_pagina: { type: integer }
+                      total: { type: integer }
+                      total_paginas: { type: integer }
+    post:
+      tags: [Funcionários]
+      summary: Cria funcionário (ADMIN/RH) — gera matrícula F00000 e valida CPF, e-mail único, idade 16–100, admissão não futura, cargo do departamento
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/FuncionarioInput' } } }
+      responses:
+        '201': { description: Criado, content: { application/json: { schema: { type: object, properties: { funcionario: { $ref: '#/components/schemas/Funcionario' }, mensagem: { type: string } } } } } }
+        '403': { description: Perfil sem permissão }
+        '422': { description: Erro de validação, content: { application/json: { schema: { $ref: '#/components/schemas/Erro' } } } }
+  /funcionarios/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Funcionários]
+      summary: Detalhe do funcionário com dependentes
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { funcionario: { $ref: '#/components/schemas/Funcionario' } } } } } }
+        '404': { description: Não encontrado }
+    put:
+      tags: [Funcionários]
+      summary: Atualiza funcionário (ADMIN/RH). Bloqueado (409) se estiver na lixeira.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/FuncionarioInput' } } }
+      responses:
+        '200': { description: Atualizado }
+        '409': { description: Funcionário na lixeira }
+        '422': { description: Erro de validação }
+    delete:
+      tags: [Funcionários]
+      summary: Soft delete (ADMIN/RH). Retorna 409 se houver dependentes.
+      responses:
+        '200': { description: Enviado para a lixeira }
+        '404': { description: Não encontrado (ou já na lixeira) }
+        '409': { description: Possui dependentes, content: { application/json: { schema: { $ref: '#/components/schemas/Erro' } } } }
+  /funcionarios/{id}/restaurar:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      tags: [Funcionários]
+      summary: Restaura da lixeira (ADMIN/RH)
+      responses:
+        '200': { description: Restaurado }
+        '404': { description: Não encontrado }
+  /funcionarios/{id}/dependentes:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Dependentes]
+      summary: Lista dependentes do funcionário
+      responses:
+        '200': { description: OK }
+        '404': { description: Funcionário não encontrado }
+    post:
+      tags: [Dependentes]
+      summary: Cria dependente (ADMIN/RH) — nascimento não futuro, parentesco válido, CPF opcional válido/único
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/DependenteInput' } } }
+      responses:
+        '201': { description: Criado }
+        '409': { description: Funcionário na lixeira }
+        '422': { description: Erro de validação }
+  /dependentes/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    put:
+      tags: [Dependentes]
+      summary: Atualiza dependente (ADMIN/RH)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/DependenteInput' } } }
+      responses:
+        '200': { description: Atualizado }
+        '422': { description: Erro de validação }
+    delete:
+      tags: [Dependentes]
+      summary: Remove dependente (ADMIN/RH)
+      responses:
+        '200': { description: Removido }
+        '404': { description: Não encontrado }
+  /dashboard:
+    get:
+      tags: [Relatórios]
+      summary: Indicadores e séries para os gráficos (KPIs, headcount por departamento/cargo, status, faixa etária, admissões por mês, aniversariantes)
+      responses:
+        '200': { description: OK }
+  /auditoria:
+    get:
+      tags: [Relatórios]
+      summary: Trilha de auditoria (ADMIN/RH) gerada por triggers no banco
+      parameters:
+        - { name: tabela, in: query, schema: { type: string, enum: [funcionarios, dependentes] } }
+        - { name: registro_id, in: query, schema: { type: integer } }
+        - { name: limite, in: query, schema: { type: integer, default: 30, maximum: 200 } }
+      responses:
+        '200': { description: OK }
+        '403': { description: Perfil sem permissão }

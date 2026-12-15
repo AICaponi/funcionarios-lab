@@ -1,0 +1,13 @@
+{
+  "name": "funcionarios-lab-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API de funcionários (contrato /api/v1) em Node.js + Express + SQLite nativo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

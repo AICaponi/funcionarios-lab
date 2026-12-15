@@ -1,0 +1,46 @@
+# funcionarios-lab | infraestrutura opcional em containers
+# Na 1h de entrega este compose NÃO foi executado (Docker Desktop estava parado).
+# Uso: docker compose -f infra/docker-compose.yml up -d mysql postgres mongo redis
+#      docker compose -f infra/docker-compose.yml --profile oracle up -d oracle
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: lab-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: lab123
+      MYSQL_DATABASE: funcionarios_lab
+    ports: ["3306:3306"]
+    volumes:
+      - ./mysql-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-plab123"]
+      interval: 5s
+      retries: 20
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: lab-postgres
+    environment:
+      POSTGRES_PASSWORD: lab123
+      POSTGRES_DB: funcionarios_lab
+    ports: ["5432:5432"]
+
+  mongo:
+    image: mongo:7
+    container_name: lab-mongo
+    ports: ["27017:27017"]
+
+  redis:
+    image: redis:7-alpine
+    container_name: lab-redis
+    ports: ["6379:6379"]
+
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    container_name: lab-oracle
+    profiles: ["oracle"]
+    environment:
+      ORACLE_PASSWORD: lab123
+      APP_USER: LAB
+      APP_USER_PASSWORD: lab123
+    ports: ["1521:1521"]
