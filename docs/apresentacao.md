@@ -80,6 +80,8 @@ flowchart LR
 | “Dependentes mais pra frente” | **Implementado:** relação 1:N, parentesco, PcD, estudante, CPF opcional, bloqueio de exclusão do funcionário com dependentes |
 | — (novo) | **Dashboard** (KPIs + 4 gráficos), tema claro/escuro, exportar/importar CSV, auditoria, Swagger |
 
+![Dependentes — relação 1:N na prática](diagramas/dependentes.gif)
+
 ---
 
 ## 6. Modelo de dados (resumo)
@@ -99,6 +101,8 @@ erDiagram
 - **Dependente:** funcionário, nome, nascimento, parentesco, CPF opcional, PcD, estudante.
 - **Auditoria:** tabela, registro, ação, JSON anterior/novo, usuário, data — alimentada por **triggers no banco** (funciona para qualquer stack).
 - **Views:** `vw_funcionarios_completo` (join + idade + total de dependentes), `vw_headcount_departamento`, `vw_aniversariantes_mes`, `vw_faixa_etaria`.
+
+![Modelo de dados ER — relacionamentos e triggers](diagramas/modelo-er.gif)
 
 ![Ciclo de vida do registro e regras de negócio](diagramas/ciclo-vida.gif)
 
@@ -148,7 +152,9 @@ erDiagram
 - **Smoke da SPA (`tests/ui_smoke.js`, Edge headless via DevTools Protocol):** login, dashboard (6 KPIs, 4 gráficos), listagem (8 linhas, paginação), busca, seleção em lote, modal de detalhe com dependentes e auditoria — **0 erros JS**. Screenshots em `docs/screenshots/`.
 - **1 banco compartilhado** (83 funcionários, 86 dependentes, 6 departamentos, 14 cargos, 3 usuários, 4 triggers de auditoria, 4 views).
 - **3 artefatos de banco/infra:** MySQL 8 (`schema_mysql.sql`), Oracle PL/SQL (`db/oracle/*`, 7 arquivos), Docker Compose + GitHub Actions.
-- **4 documentos:** apresentação, arquitetura, domínio, cobertura de conhecimentos + inventário da VM.
+- **6 diagramas animados** (GIF + MP4 1280×720 em `docs/diagramas/`): fluxo da requisição, multi-stack, ciclo de vida, modelo ER, dependentes 1:N e pipeline CI + infra.
+
+![Pipeline: GitHub Actions + Docker Compose](diagramas/pipeline-ci.gif)
 
 ---
 

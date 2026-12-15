@@ -105,6 +105,55 @@
   .depbadge { position: absolute; font-family: "Cascadia Mono", Consolas, monospace; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 4px 11px; box-sizing: border-box; text-align: center; }
   .depbadge.bad { color: #fecaca; border: 1px solid #f87171; background: #2a1218; }
   .depbadge.ok { color: #bbf7d0; border: 1px solid #22c55e; background: #0d2618; }
+
+  /* ---------- ER ---------- */
+  .er-table { position: absolute; border-radius: 12px; background: #0e1628; border: 1.5px solid #24324a; box-sizing: border-box; overflow: hidden; opacity: .5; }
+  .er-table.active { opacity: 1; border-color: #38bdf8; box-shadow: 0 0 0 1px rgba(56, 189, 248, .45), 0 0 24px rgba(56, 189, 248, .28); }
+  .er-head { height: 28px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; background: #131d33; border-bottom: 1px solid #1e293b; font-weight: 800; font-size: 12px; }
+  .er-head span { font-family: "Cascadia Mono", Consolas, monospace; font-weight: 600; font-size: 9.4px; color: #64748b; }
+  .er-col { height: 19px; display: flex; align-items: center; gap: 6px; padding: 0 10px; font-family: "Cascadia Mono", Consolas, monospace; font-size: 10.5px; color: #cbd5e1; white-space: nowrap; }
+  .er-key { font-size: 8.4px; font-weight: 800; padding: 1px 3px; border-radius: 4px; letter-spacing: .03em; flex-shrink: 0; width: 24px; text-align: center; font-family: "Cascadia Mono", Consolas, monospace; }
+  .er-key.pk { background: rgba(251, 191, 36, .18); color: #fcd34d; }
+  .er-key.fk { background: rgba(56, 189, 248, .16); color: #7dd3fc; }
+  .er-key.uk { background: rgba(167, 139, 250, .18); color: #c4b5fd; }
+  .er-key.ck { background: rgba(34, 197, 94, .16); color: #86efac; }
+  .er-key.none { background: transparent; }
+  .er-type { margin-left: auto; color: #64748b; font-size: 9.4px; }
+  .er-arrow-label { position: absolute; font-family: "Cascadia Mono", Consolas, monospace; font-size: 9.6px; font-weight: 700; color: #7dd3fc; background: #0b1020; border: 1px solid #24324a; padding: 1px 6px; border-radius: 999px; opacity: .35; }
+  .er-arrow-label.active { opacity: 1; color: #e0f2fe; border-color: #38bdf8; background: #0d2135; }
+
+  /* ---------- dependentes ---------- */
+  .func-card { position: absolute; border-radius: 16px; background: #0f172a; border: 1.5px solid #24324a; padding: 14px 16px; box-sizing: border-box; opacity: .6; }
+  .func-card.active { opacity: 1; border-color: #38bdf8; box-shadow: 0 0 0 1px rgba(56, 189, 248, .45), 0 0 26px rgba(56, 189, 248, .3); background: linear-gradient(160deg, #132038, #0f172a); }
+  .func-card.bad { opacity: 1; border-color: #f87171; box-shadow: 0 0 0 1px rgba(248, 113, 113, .45), 0 0 26px rgba(248, 113, 113, .3); background: linear-gradient(160deg, #2a1218, #0f172a); }
+  .func-card.lixeira { opacity: 1; border-color: #f59e0b; box-shadow: 0 0 0 1px rgba(245, 158, 11, .4), 0 0 24px rgba(245, 158, 11, .22); background: linear-gradient(160deg, #241c10, #0f172a); }
+  .slot { position: absolute; border-radius: 14px; border: 1.5px dashed #2a3a55; background: rgba(15, 23, 42, .45); box-sizing: border-box; padding: 10px 13px; opacity: .5; }
+  .slot .slot-empty { font-family: "Cascadia Mono", Consolas, monospace; font-size: 10.8px; color: #64748b; margin-top: 26px; text-align: center; }
+  .slot.filled { border-style: solid; border-color: #2f4260; background: #0f172a; opacity: 1; }
+  .slot.active { border-color: #38bdf8; box-shadow: 0 0 0 1px rgba(56, 189, 248, .4), 0 0 22px rgba(56, 189, 248, .26); }
+  .slot.bad { opacity: 1; border-color: #f87171; box-shadow: 0 0 0 1px rgba(248, 113, 113, .4), 0 0 22px rgba(248, 113, 113, .26); background: linear-gradient(160deg, #2a1218, #0f172a); }
+  .slot .s-nome { font-weight: 700; font-size: 13.5px; }
+  .slot .s-meta { font-family: "Cascadia Mono", Consolas, monospace; font-size: 10.4px; color: #94a3b8; margin-top: 3px; line-height: 1.35; }
+  .chip-soft { display: inline-block; font-family: "Cascadia Mono", Consolas, monospace; font-size: 9.4px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: #162033; border: 1px solid #24324a; color: #cbd5e1; margin-right: 4px; margin-top: 5px; }
+  .chip-soft.sky { color: #7dd3fc; border-color: rgba(56, 189, 248, .4); background: rgba(56, 189, 248, .1); }
+  .chip-soft.green { color: #86efac; border-color: rgba(34, 197, 94, .4); background: rgba(34, 197, 94, .1); }
+  .chip-soft.violet { color: #c4b5fd; border-color: rgba(167, 139, 250, .4); background: rgba(167, 139, 250, .1); }
+  .chip-soft.amber { color: #fcd34d; border-color: rgba(251, 191, 36, .4); background: rgba(251, 191, 36, .1); }
+  .dcount { position: absolute; border-radius: 14px; background: rgba(9, 14, 28, .82); border: 1px solid #1e293b; padding: 11px 14px; box-sizing: border-box; }
+  .dcount .dc-num { font-size: 30px; font-weight: 800; line-height: 1; color: #7dd3fc; }
+  .dcount.bad { border-color: #f87171; }
+  .dcount.bad .dc-num { color: #f87171; }
+  .dcount .dc-sub { font-family: "Cascadia Mono", Consolas, monospace; font-size: 10px; color: #94a3b8; margin-top: 4px; line-height: 1.4; }
+  .rulez { position: absolute; border-radius: 16px; background: rgba(9, 14, 28, .82); border: 1px solid #1e293b; padding: 12px 14px; box-sizing: border-box; }
+  .rulez .rt { font-weight: 800; font-size: 13px; margin-bottom: 5px; }
+
+  /* ---------- pipeline ---------- */
+  .cont { position: absolute; border-radius: 13px; background: #0f172a; border: 1.5px solid #24324a; padding: 10px 12px; box-sizing: border-box; opacity: .5; }
+  .cont.on { opacity: 1; border-color: #38bdf8; box-shadow: 0 0 0 1px rgba(56, 189, 248, .4), 0 0 22px rgba(56, 189, 248, .26); background: linear-gradient(160deg, #132038, #0f172a); }
+  .cont .ct-name { font-family: "Cascadia Mono", Consolas, monospace; font-weight: 700; font-size: 12.5px; color: #e2e8f0; }
+  .cont .ct-img { font-family: "Cascadia Mono", Consolas, monospace; font-size: 9.8px; color: #94a3b8; margin-top: 3px; }
+  .cont .ct-port { display: inline-block; font-family: "Cascadia Mono", Consolas, monospace; font-size: 9.4px; color: #7dd3fc; background: rgba(56, 189, 248, .1); border: 1px solid rgba(56, 189, 248, .3); border-radius: 6px; padding: 1px 6px; margin-top: 6px; }
+  .lane-tag { position: absolute; font-family: "Cascadia Mono", Consolas, monospace; font-size: 10px; font-weight: 700; letter-spacing: .08em; color: #7dd3fc; text-transform: uppercase; }
 </style>
 </head>
 <body>
@@ -534,8 +583,440 @@ function buildCiclo() {
   return { duration: TOTAL, frame };
 }
 
+/* =====================================================================
+ * CENA 4 — MODELO DE DADOS (ER) COM RELACIONAMENTOS ACENDENDO
+ * ===================================================================== */
+const ER_TABLES = [
+  { id: 'departamentos', x: 24, y: 96, w: 248, tag: '6 no seed', cols: [
+    ['pk', 'id', 'INTEGER'], ['uk', 'nome', 'TEXT UNIQUE'], ['uk', 'sigla', 'TEXT UNIQUE'], ['', 'centro_custo', 'TEXT'], ['', 'ativo', 'INT 0/1']] },
+  { id: 'cargos', x: 24, y: 290, w: 248, tag: '14 no seed', cols: [
+    ['pk', 'id', 'INTEGER'], ['', 'titulo', 'TEXT'], ['ck', 'nivel', 'JUNIOR..GESTOR'], ['', 'salario_base_min', 'REAL'], ['', 'salario_base_max', 'REAL'], ['fk', 'departamento_id', '→ departamentos'], ['', 'ativo', 'INT 0/1']] },
+  { id: 'funcionarios', x: 356, y: 96, w: 312, tag: '84 no seed', cols: [
+    ['pk', 'id', 'INTEGER'], ['uk', 'matricula', 'F00000'], ['', 'nome', 'TEXT'], ['uk', 'cpf', 'CHAR(11)'], ['', 'data_nascimento', 'DATE'], ['uk', 'email', 'TEXT'], ['fk', 'departamento_id', '→ departamentos'], ['fk', 'cargo_id', '→ cargos'], ['', 'salario', 'REAL'], ['', 'data_admissao', 'DATE'], ['ck', 'status', 'ATIVO..DESLIGADO'], ['', 'excluido_em', 'soft delete'], ['', 'observacoes', 'TEXT']] },
+  { id: 'dependentes', x: 746, y: 96, w: 232, tag: '89 no seed', cols: [
+    ['pk', 'id', 'INTEGER'], ['fk', 'funcionario_id', '→ funcionarios'], ['', 'nome', 'TEXT'], ['', 'data_nascimento', 'DATE'], ['ck', 'parentesco', 'enum (9)'], ['', 'cpf', 'CHAR(11) NULL'], ['', 'deficiente', 'INT 0/1'], ['', 'estudante', 'INT 0/1']] },
+  { id: 'usuarios', x: 746, y: 310, w: 232, tag: '3 no seed', cols: [
+    ['pk', 'id', 'INTEGER'], ['', 'nome', 'TEXT'], ['uk', 'email', 'TEXT UNIQUE'], ['', 'senha_hash', 'pbkdf2_sha256'], ['ck', 'papel', 'ADMIN|RH|LEITOR']] },
+  { id: 'auditoria', x: 1022, y: 96, w: 232, tag: 'trigger', cols: [
+    ['pk', 'id', 'INTEGER'], ['', 'tabela', 'TEXT'], ['', 'registro_id', 'INTEGER'], ['', 'acao', 'INSERT|UPDATE|DELETE'], ['', 'dados_anteriores', 'JSON'], ['', 'dados_novos', 'JSON'], ['', 'usuario', 'TEXT']] },
+];
+const ER_EDGES = {
+  e1: 'M 148 224 L 148 290',
+  e2: 'M 272 160 L 356 160',
+  e3: 'M 272 360 C 314 360, 312 310, 356 310',
+  e4: 'M 668 160 C 706 160, 712 150, 746 150',
+  e5: 'M 590 96 V 88 Q 590 82 596 82 H 1116 Q 1122 82 1122 88 V 96',
+  e6: 'M 978 330 C 1030 330, 1030 290, 1090 262',
+  e7: 'M 978 180 L 1022 180',
+};
+const ER_LABELS = [
+  { id: 'l1', txt: '1 : N', x: 120, y: 246 }, { id: 'l2', txt: '1 : N', x: 284, y: 134 },
+  { id: 'l3', txt: '1 : N', x: 282, y: 332 }, { id: 'l4', txt: '1 : N', x: 678, y: 130 },
+  { id: 'l5', txt: 'triggers', x: 830, y: 82 }, { id: 'l6', txt: 'usuário', x: 1034, y: 294 },
+];
+const ER_STAGES = [
+  { kick: 'TABELA 1 / 6', tit: 'departamentos — a raiz organizacional', cls: 'violet', out: 'PK · UK', sub: 'departamentos',
+    tables: ['departamentos'], edges: [], labels: [],
+    rows: [
+      ['pk / uk', 'id PK · nome UNIQUE · sigla UNIQUE · centro_custo · ativo (INT 0/1)', true],
+      ['seed', '6 departamentos: TEC, RH, FIN, COM, OPS, JUR (com centro de custo)', true],
+      ['regra', 'todo cargo e todo funcionário pertencem a exatamente um departamento'],
+    ] },
+  { kick: 'RELAÇÃO 1 / 5', tit: 'departamentos 1 ─ N cargos', cls: 'sky', out: '1 : N', sub: 'cargos.departamento_id',
+    tables: ['departamentos', 'cargos'], edges: ['e1'], labels: ['l1'],
+    rows: [
+      ['fk', 'cargos.departamento_id → departamentos.id (FK opcional no schema · 14 cargos no seed)', true],
+      ['check', 'nivel ∈ { JUNIOR, PLENO, SENIOR, ESPECIALISTA, GESTOR }', true],
+      ['faixa', 'salario_base_min / salario_base_max dão a faixa salarial do cargo'],
+    ] },
+  { kick: 'RELAÇÃO 2 / 5', tit: 'departamentos 1 ─ N funcionarios', cls: 'sky', out: '1 : N', sub: 'funcionarios.departamento_id',
+    tables: ['departamentos', 'funcionarios'], edges: ['e2'], labels: ['l2'],
+    rows: [
+      ['fk', 'funcionarios.departamento_id → departamentos.id · NOT NULL', true],
+      ['índice', 'CREATE INDEX idx_func_depto ON funcionarios(departamento_id) → filtro e headcount rápidos', true],
+      ['view', 'vw_headcount_departamento agrega COUNT(*) e AVG(salario) por departamento'],
+    ] },
+  { kick: 'RELAÇÃO 3 / 5', tit: 'cargos 1 ─ N funcionarios', cls: 'sky', out: '1 : N', sub: 'funcionarios.cargo_id',
+    tables: ['cargos', 'funcionarios'], edges: ['e3'], labels: ['l3'],
+    rows: [
+      ['fk', 'funcionarios.cargo_id → cargos.id · NOT NULL', true],
+      ['regra de negócio', 'na API: cargo_id precisa pertencer ao departamento_id do funcionário → senão 422', true],
+      ['seed', '14 cargos distribuídos entre os 6 departamentos'],
+    ] },
+  { kick: 'RELAÇÃO 4 / 5', tit: 'funcionarios 1 ─ N dependentes', cls: 'green', out: '1 : N', sub: 'ON DELETE CASCADE',
+    tables: ['funcionarios', 'dependentes'], edges: ['e4'], labels: ['l4'],
+    rows: [
+      ['fk', 'dependentes.funcionario_id → funcionarios.id · NOT NULL · ON DELETE CASCADE', true],
+      ['regra de negócio', 'API bloqueia DELETE do funcionário com dependentes (409) — remover os dependentes antes', true],
+      ['exemplo', 'funcionário 42 → 3 dependentes · total_dependentes calculado na view vw_funcionarios_completo'],
+    ] },
+  { kick: 'RELAÇÃO 5 / 5', tit: 'funcionarios / dependentes → auditoria (triggers)', cls: 'sky', out: '6 triggers', sub: 'AFTER INSERT / UPDATE / DELETE',
+    tables: ['funcionarios', 'dependentes', 'auditoria'], edges: ['e5', 'e7'], labels: ['l5'],
+    rows: [
+      ['trigger', 'AFTER INSERT/UPDATE/DELETE ON funcionarios → INSERT INTO auditoria (tabela, registro_id, acao)', true],
+      ['json', "dados_anteriores / dados_novos = json_object('nome', NEW.nome, 'status', NEW.status, 'salario', NEW.salario, ...)", true],
+      ['por quê', 'a trilha é gravada no banco — vale para qualquer stack que escreva na tabela'],
+    ] },
+  { kick: 'TABELA 6 / 6', tit: 'usuarios — login, papéis e hash de senha', cls: 'violet', out: 'RBAC', sub: 'ADMIN · RH · LEITOR',
+    tables: ['usuarios', 'auditoria'], edges: ['e6'], labels: ['l6'],
+    rows: [
+      ['papel', 'ADMIN e RH escrevem · LEITOR só lê · auditoria restrita a ADMIN/RH → 403 caso contrário', true],
+      ['senha_hash', 'pbkdf2_sha256$120000$salt$hash (PBKDF2-HMAC-SHA256, 120k iterações, salt 16 bytes)', true],
+      ['jwt', 'login devolve token HS256 com { sub, nome, email, papel, exp } — aceito pelas 5 stacks'],
+    ] },
+  { kick: 'FECHAMENTO', tit: 'Views, índices e soft delete', cls: 'green', out: '4 views', sub: 'vw_* prontas para relatório',
+    tables: ['funcionarios', 'dependentes', 'auditoria'], edges: [], labels: [],
+    rows: [
+      ['views', 'vw_funcionarios_completo (join + idade + total_dependentes) · vw_headcount_departamento · vw_aniversariantes_mes · vw_faixa_etaria', true],
+      ['índices', 'idx_func_nome · idx_func_depto · idx_func_cargo · idx_func_status · idx_dep_func · idx_aud_tabela', true],
+      ['soft delete', 'excluido_em marca a lixeira; a listagem padrão filtra excluido_em IS NULL'],
+    ] },
+];
+
+function buildEr() {
+  stage.innerHTML = `${headerHtml('Modelo de dados (ER)', '6 tabelas · 5 relacionamentos · 4 views · 6 triggers — tudo no banco', 'schema lógico · 3 bancos')}
+    <svg id="edges" width="1280" height="720" style="position:absolute;left:0;top:0">${markers()}<g id="paths"></g><g id="packets"></g></svg>
+    <div id="tables"></div><div id="labels"></div>
+    <div id="painel" class="painel" style="top:476px;height:220px"></div>`;
+  const paths = {};
+  Object.entries(ER_EDGES).forEach(([id, d]) => { const p = svgEl('path', { d, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': 2, stroke: '#2a3a55', 'marker-end': 'url(#ar)' }); $('#paths').appendChild(p); paths[id] = p; });
+  const packet = svgEl('circle', { r: 6, fill: '#38bdf8', filter: 'url(#glow)', opacity: 0 }); $('#packets').appendChild(packet);
+  $('#tables').innerHTML = ER_TABLES.map((t) => `<div class="er-table" id="t-${t.id}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px">
+      <div class="er-head">${t.id}<span>${t.tag}</span></div>
+      ${t.cols.map((c) => `<div class="er-col"><span class="er-key ${c[0] || 'none'}">${c[0] ? c[0].toUpperCase() : '·'}</span>${c[1]}<span class="er-type">${c[2]}</span></div>`).join('')}
+    </div>`).join('');
+  const tableEls = Object.fromEntries(ER_TABLES.map((t) => [t.id, document.getElementById('t-' + t.id)]));
+  $('#labels').innerHTML = ER_LABELS.map((l) => `<div class="er-arrow-label" id="${l.id}" style="left:${l.x}px;top:${l.y}px">${l.txt}</div>`).join('');
+  const labelEls = Object.fromEntries(ER_LABELS.map((l) => [l.id, document.getElementById(l.id)]));
+  const painel = $('#painel');
+  function rowHtml(r) { return `<div class="prow"><span class="pkey">${r[0]}</span><span class="pval ${r[2] ? 'mono' : ''}">${r[1]}</span></div>`; }
+  function renderPainel(key) {
+    if (key === 'hold') {
+      painel.innerHTML = `<div class="p-left"><div class="p-kicker">RESUMO</div>
+        <div class="p-title">Modelo relacional — integridade declarada no próprio banco</div>
+        ${[['tabelas', 'departamentos · cargos · funcionarios · dependentes · usuarios · auditoria (6)', true],
+           ['relações', 'departamentos 1─N cargos · departamentos 1─N funcionarios · cargos 1─N funcionarios · funcionarios 1─N dependentes · triggers → auditoria', true],
+           ['constraints', 'PK · UNIQUE (nome, sigla, matricula, cpf, email) · FKs · CHECK (nivel, status, parentesco, papel, sexo…) · NOT NULL', true],
+           ['derivados', '4 views + 6 índices + 6 triggers de auditoria · soft delete via excluido_em', true]].map(rowHtml).join('')}
+      </div><div class="p-right green"><div class="p-outlabel">6 tabelas</div><div class="p-outsub">5 relacionamentos · 4 views<br>6 triggers de auditoria</div></div>`;
+    } else {
+      const s = ER_STAGES[Number(key.slice(1))];
+      painel.innerHTML = `<div class="p-left"><div class="p-kicker">${s.kick}</div><div class="p-title">${s.tit}</div>${s.rows.map(rowHtml).join('')}</div>
+        <div class="p-right ${s.cls}"><div class="p-outlabel">${s.out}</div><div class="p-outsub">${s.sub}</div></div>`;
+    }
+  }
+  const D = 1.3, TRAVEL = 0.45, HOLD = 1.6, N = ER_STAGES.length, TOTAL = N * D + HOLD;
+  let lastKey = '';
+  function frame(t) {
+    const hold = t >= N * D;
+    const idx = hold ? N - 1 : Math.floor(t / D);
+    const local = hold ? D : t - idx * D;
+    const s = ER_STAGES[idx];
+    ER_TABLES.forEach((tb) => { tableEls[tb.id].className = 'er-table' + (hold || s.tables.includes(tb.id) ? ' active' : ''); });
+    Object.entries(paths).forEach(([id, p]) => styleEdge(p, hold ? 'done' : s.edges.includes(id) ? 'active' : 'pending'));
+    ER_LABELS.forEach((l) => { labelEls[l.id].className = 'er-arrow-label' + (hold || s.labels.includes(l.id) ? ' active' : ''); });
+    if (!hold && s.edges.length && local < TRAVEL + 0.04) putPacket(packet, paths[s.edges[0]], local / TRAVEL, '#38bdf8');
+    else packet.style.opacity = 0;
+    const key = hold ? 'hold' : 'e' + idx;
+    if (key !== lastKey) { renderPainel(key); lastKey = key; }
+    painel.style.opacity = hold ? 1 : (0.6 + 0.4 * clamp01(local / 0.22));
+  }
+  return { duration: TOTAL, frame };
+}
+
+/* =====================================================================
+ * CENA 5 — DEPENDENTES (RELAÇÃO 1:N NA PRÁTICA)
+ * ===================================================================== */
+const DEP_SLOTS = [
+  { id: 101, nome: 'Maria Ferreira', nasc: '12/03/2018', idade: 8, parentesco: 'FILHO', estudante: 1, deficiente: 0, cpf: null },
+  { id: 102, nome: 'Ana Ferreira', nasc: '04/07/1988', idade: 38, parentesco: 'CONJUGE', estudante: 0, deficiente: 0, cpf: '***.***.***-**' },
+  { id: 103, nome: 'Pedro Ferreira', nasc: '02/09/1954', idade: 72, parentesco: 'PAI', estudante: 0, deficiente: 1, cpf: null },
+];
+const PAR_LABEL = { FILHO: 'FILHO', CONJUGE: 'CÔNJUGE', COMPANHEIRO: 'COMPANHEIRO', PAI: 'PAI' };
+const DEP_SLOT_YS = [92, 186, 280];
+const DEP_RULES = [
+  ['rd1', '01', '<b>nome</b> ≥ 2 caracteres'],
+  ['rd2', '02', '<b>data_nascimento</b> ≤ hoje (não futura · até 110 anos)'],
+  ['rd3', '03', '<b>parentesco</b> ∈ {FILHO, FILHA, CONJUGE, COMPANHEIRO, ENTEADO, ENTEADA, PAI, MAE, OUTRO}'],
+  ['rd4', '04', '<b>cpf</b> opcional · se informado: válido e único entre dependentes'],
+  ['rd5', '05', '<b>deficiente</b> / <b>estudante</b> ∈ {0, 1}'],
+  ['rd6', '06', '<b>409</b> se funcionário na lixeira · excluir funcionário exige 0 dependentes'],
+];
+const DEP_ATOS = [
+  { kick: 'AÇÃO 1 / 8', tit: 'Funcionário criado (lado 1 da relação)', cls: 'violet', out: '201', sub: 'POST /funcionarios · id 42 · F00042',
+    rows: [
+      ['http', 'POST /api/v1/funcionarios → 201 { funcionario: { id: 42, matricula: "F00042", nome: "Lucas Ferreira", ... } }', true],
+      ['modelo', 'dependentes.funcionario_id → funcionarios.id · FK NOT NULL · ON DELETE CASCADE', true],
+      ['relação', '1 funcionário : N dependentes — o funcionário nasce com zero dependentes (lista vazia)'],
+    ], edges: [], filled: 0, rules: [], activeFunc: true },
+  { kick: 'AÇÃO 2 / 8', tit: 'Adicionar 1º dependente (FILHO · estudante)', cls: 'green', out: '201', sub: 'POST /funcionarios/42/dependentes → id 101',
+    rows: [
+      ['http', 'POST /api/v1/funcionarios/42/dependentes { "nome": "Maria Ferreira", "data_nascimento": "2018-03-12", "parentesco": "FILHO", "estudante": 1 } → 201', true],
+      ['banco', 'INSERT INTO dependentes(funcionario_id, nome, data_nascimento, parentesco, cpf, deficiente, estudante) VALUES (?,?,?,?,?,?,?)', true],
+      ['auditoria', 'trg_dependentes_ai → INSERT { funcionario_id: 42, nome, parentesco } na auditoria'],
+    ], edges: [0], activeSlot: 0, filled: 1, rules: ['rd1', 'rd2', 'rd3', 'rd5'] },
+  { kick: 'AÇÃO 3 / 8', tit: 'Adicionar 2º dependente (CÔNJUGE com CPF)', cls: 'green', out: '201', sub: 'POST /funcionarios/42/dependentes → id 102',
+    rows: [
+      ['http', 'POST /api/v1/funcionarios/42/dependentes { "nome": "Ana Ferreira", "data_nascimento": "1988-07-04", "parentesco": "CONJUGE", "cpf": "***.***.***-**" } → 201', true],
+      ['validação', 'cpf opcional: se informado precisa ser válido (dígito verificador) e único entre dependentes', true],
+      ['check', 'CHECK parentesco IN (FILHO, FILHA, CONJUGE, COMPANHEIRO, ENTEADO, ENTEADA, PAI, MAE, OUTRO)'],
+    ], edges: [1], activeSlot: 1, filled: 2, rules: ['rd1', 'rd2', 'rd3', 'rd4', 'rd5'] },
+  { kick: 'AÇÃO 4 / 8', tit: 'Adicionar 3º dependente (PAI · PcD)', cls: 'green', out: '201', sub: 'POST /funcionarios/42/dependentes → id 103',
+    rows: [
+      ['http', 'POST /api/v1/funcionarios/42/dependentes { "nome": "Pedro Ferreira", "data_nascimento": "1954-09-02", "parentesco": "PAI", "deficiente": 1 } → 201', true],
+      ['flags', 'deficiente = 1 (PcD) · estudante = 0 — flags 0/1 usadas em benefícios e relatórios', true],
+      ['contagem', 'total_dependentes = 3 (subquery na view vw_funcionarios_completo / COUNT na API)'],
+    ], edges: [2], activeSlot: 2, filled: 3, rules: ['rd1', 'rd2', 'rd3', 'rd5'] },
+  { kick: 'AÇÃO 5 / 8', tit: 'Tentar excluir o funcionário com 3 dependentes', cls: 'red', out: '409', sub: 'Conflict · { erro, dependentes: 3 }',
+    rows: [
+      ['http', 'DELETE /api/v1/funcionarios/42 → 409 Conflict', true],
+      ['regra', 'SELECT COUNT(*) FROM dependentes WHERE funcionario_id = 42 → 3 > 0 → nada é alterado', true],
+      ['resposta', '{ erro: "Não é possível excluir: o funcionário possui 3 dependente(s) cadastrado(s). Remova os dependentes antes.", dependentes: 3 }', true],
+      ['nota', 'no Oracle a trigger BEFORE DELETE (trg_funcionarios_bd) levanta ORA-20010'],
+    ], edges: [0, 1, 2], bad: true, filled: 3, rules: ['rd6'] },
+  { kick: 'AÇÃO 6 / 8', tit: 'Editar o 2º dependente (CÔNJUGE → COMPANHEIRO)', cls: 'green', out: '200', sub: 'PUT /dependentes/102',
+    rows: [
+      ['http', 'PUT /api/v1/dependentes/102 { ...campos, "parentesco": "COMPANHEIRO" } → 200 { dependente: { id: 102, ... } }', true],
+      ['banco', 'UPDATE dependentes SET nome=?, data_nascimento=?, parentesco=?, cpf=?, deficiente=?, estudante=? WHERE id = 102', true],
+      ['auditoria', 'trg_dependentes_au → UPDATE com dados_anteriores e dados_novos (JSON)'],
+    ], edges: [1], activeSlot: 1, filled: 3, rules: ['rd2', 'rd3', 'rd4'] },
+  { kick: 'AÇÃO 7 / 8', tit: 'Remover os dependentes (3× DELETE)', cls: 'green', out: '200 ×3', sub: 'DELETE /dependentes/{101,102,103}',
+    rows: [
+      ['http', 'DELETE /api/v1/dependentes/101 → 200 · /102 → 200 · /103 → 200', true],
+      ['banco', 'DELETE FROM dependentes WHERE id = ? (3×) → total_dependentes volta a 0', true],
+      ['auditoria', 'trg_dependentes_ad → 3 linhas DELETE na auditoria (JSON do registro removido)'],
+    ], edges: [0, 1, 2], clearAt: 0.78, filled: 3, rules: ['rd6'] },
+  { kick: 'AÇÃO 8 / 8', tit: 'Excluir o funcionário (agora permitido) → lixeira', cls: 'green', out: '200', sub: 'DELETE /funcionarios/42 → soft delete',
+    rows: [
+      ['http', 'DELETE /api/v1/funcionarios/42 → 200 { mensagem: "Funcionário enviado para a lixeira (soft delete)." }', true],
+      ['banco', "UPDATE funcionarios SET excluido_em = datetime('now') WHERE id = 42 → aparece em GET /funcionarios?excluidos=1", true],
+      ['ciclo', 'POST /funcionarios/42/restaurar devolve o funcionário; dependentes removidos não voltam'],
+    ], edges: [], lixeira: true, filled: 0, rules: ['rd6'] },
+];
+
+function buildDependentes() {
+  const SX = 380, SW = 300, SH = 84;
+  const dEdges = DEP_SLOT_YS.map((y) => `M 290 226 C 335 226, 335 ${y + 42}, ${SX} ${y + 42}`);
+  stage.innerHTML = `${headerHtml('Dependentes — relação 1 : N na prática', 'adicionar, validar, editar, bloquear exclusão e remover', 'funcionário 42 · dados fictícios')}
+    <svg id="edges" width="1280" height="720" style="position:absolute;left:0;top:0">${markers()}<g id="paths"></g><g id="packets"></g></svg>
+    <div class="func-card active" id="func-card" style="left:40px;top:140px;width:250px;height:172px">
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="avatar" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#6366f1,#0ea5e9);flex-shrink:0">LF</div>
+        <div><div style="font-weight:800;font-size:15px">Lucas Ferreira</div><div class="mono" style="font-size:10.5px;color:#94a3b8;margin-top:2px">id 42 · F00042</div></div>
+      </div>
+      <div style="margin-top:12px"><span class="chip-soft sky" id="func-badge">ATIVO</span><span class="chip-soft">TECNOLOGIA</span><span class="chip-soft">DESENV. PLENO</span></div>
+      <div class="mono" style="font-size:10.6px;color:#94a3b8;margin-top:12px;line-height:1.5">funcionarios.id = 42<br>funcionarios.excluido_em = <span id="func-excl" style="color:#4ade80">NULL</span></div>
+    </div>
+    <div class="dcount" id="dcount" style="left:40px;top:336px;width:250px;height:112px">
+      <div class="mono" style="font-size:10px;color:#94a3b8;letter-spacing:.08em">TOTAL_DEPENDENTES</div>
+      <div class="dc-num" id="dc-num" style="margin-top:2px">0</div>
+      <div class="dc-sub">vw_funcionarios_completo<br>COUNT(*) WHERE funcionario_id = 42</div>
+    </div>
+    <div id="slots">${DEP_SLOT_YS.map((y, i) => `<div class="slot" id="slot${i}" style="left:${SX}px;top:${y}px;width:${SW}px;height:${SH}px"></div>`).join('')}</div>
+    <div class="rulez" id="rules" style="left:960px;top:88px;width:294px;height:346px">
+      <div class="rt">Regras do dependente — validar_dependente()</div>
+      ${DEP_RULES.map((r) => `<div class="rule" id="${r[0]}"><i>${r[1]}</i><span>${r[2]}</span></div>`).join('')}
+      <div class="p-foot" style="margin-top:10px">Mesmas regras em PHP, Node, Flask, .NET, Java e Oracle PL/SQL (PKG_DEPENDENTE).</div>
+    </div>
+    <div id="painel" class="painel" style="top:450px;height:246px"></div>`;
+
+  const edges = dEdges.map((d) => { const p = svgEl('path', { d, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': 2, stroke: '#2a3a55', 'marker-end': 'url(#ar)' }); $('#paths').appendChild(p); return p; });
+  const packet = svgEl('circle', { r: 6.5, fill: '#38bdf8', filter: 'url(#glow)', opacity: 0 }); $('#packets').appendChild(packet);
+  const slotEls = [0, 1, 2].map((i) => document.getElementById('slot' + i));
+  const ruleEls = Object.fromEntries(DEP_RULES.map((r) => [r[0], document.getElementById(r[0])]));
+  const funcCard = $('#func-card'), dcBox = $('#dcount'), dcNum = $('#dc-num'), funcBadge = $('#func-badge'), funcExcl = $('#func-excl'), painel = $('#painel');
+
+  function slotHtml(i, count, override) {
+    if (i >= count) return `<div class="slot-empty">(vazio)<br>nenhum dependente</div>`;
+    const d = DEP_SLOTS[i];
+    const par = (i === 1 && override) ? 'COMPANHEIRO' : d.parentesco;
+    return `<div class="s-nome">${d.nome} <span class="chip-soft sky">#${d.id}</span></div>
+      <div class="s-meta">${PAR_LABEL[par] || par} · ${d.nasc} · ${d.idade} anos</div>
+      <div>${d.estudante ? '<span class="chip-soft green">ESTUDANTE</span>' : ''}${d.deficiente ? '<span class="chip-soft amber">PcD</span>' : ''}${d.cpf ? `<span class="chip-soft violet">CPF ${d.cpf}</span>` : ''}</div>`;
+  }
+  function rowHtml(r) { return `<div class="prow"><span class="pkey">${r[0]}</span><span class="pval ${r[2] ? 'mono' : ''}">${r[1]}</span></div>`; }
+  function renderPainel(key, idx, hold) {
+    if (hold) {
+      painel.innerHTML = `<div class="p-left"><div class="p-kicker">RESUMO</div>
+        <div class="p-title">Relação 1 : N completa — criar, validar, bloquear, editar, remover e excluir</div>
+        ${[['dependentes', '3 criados (FILHO estudante, CÔNJUGE com CPF, PAI PcD) → editado (COMPANHEIRO) → 3 removidos', true],
+           ['bloqueio', 'DELETE /funcionarios/42 com dependentes → 409 { erro, dependentes: 3 }; só após remover todos → 200 soft delete', true],
+           ['auditoria', 'trg_dependentes_ai / _au / _ad + trg_funcionarios_aud gravam INSERT/UPDATE/DELETE com JSON na auditoria', true],
+           ['paridade', 'mesmo contrato nas 5 stacks (contract_test.py 53/53 valida dependentes aninhados) + PKG_DEPENDENTE no Oracle', true]].map(rowHtml).join('')}
+      </div><div class="p-right green"><div class="p-outlabel" style="font-size:28px">1 : N</div><div class="p-outsub">um funcionário, N dependentes<br>tudo validado no servidor e auditado</div></div>`;
+    } else {
+      const a = DEP_ATOS[idx];
+      painel.innerHTML = `<div class="p-left"><div class="p-kicker">${a.kick}</div><div class="p-title">${a.tit}</div>${a.rows.map(rowHtml).join('')}</div>
+        <div class="p-right ${a.cls}"><div class="p-outlabel">${a.out}</div><div class="p-outsub">${a.sub}</div></div>`;
+    }
+  }
+  const D = 1.5, HOLD = 1.6, N = DEP_ATOS.length, TOTAL = N * D + HOLD;
+  let lastStateKey = '', lastPanelKey = '';
+  function frame(t) {
+    const hold = t >= N * D;
+    const idx = hold ? N - 1 : Math.floor(t / D);
+    const local = hold ? D : t - idx * D;
+    const a = DEP_ATOS[idx];
+    const isClearing = !hold && a.clearAt !== undefined && local >= a.clearAt;
+    const badNow = !hold && (!!a.bad || (a.clearAt !== undefined && !isClearing));
+    const filled = hold ? 0 : (isClearing ? 0 : a.filled);
+    const override = idx >= 5 ? 'COMPANHEIRO' : null;
+    const sk = `${hold ? 'h' : idx}|${filled}|${override || ''}`;
+    if (sk !== lastStateKey) {
+      for (let i = 0; i < 3; i++) slotEls[i].innerHTML = slotHtml(i, filled, override);
+      lastStateKey = sk;
+    }
+    funcCard.className = 'func-card ' + (hold ? 'active' : a.lixeira ? 'lixeira' : (badNow ? 'bad' : 'active'));
+    funcBadge.textContent = (hold || a.lixeira) ? 'LIXEIRA' : 'ATIVO';
+    funcBadge.className = 'chip-soft ' + ((hold || a.lixeira) ? 'amber' : 'sky');
+    funcExcl.textContent = (hold || a.lixeira) ? '2026-12-15 10:42' : 'NULL';
+    funcExcl.style.color = (hold || a.lixeira) ? '#fbbf24' : '#4ade80';
+    // slots
+    slotEls.forEach((el, i) => {
+      const on = i < filled;
+      let cls = 'slot' + (on ? ' filled' : '');
+      if (!hold && on && a.activeSlot === i) cls += ' active';
+      if (badNow && on) cls += ' bad';
+      el.className = cls;
+    });
+    // contador
+    dcNum.textContent = String(filled);
+    dcBox.className = 'dcount' + (badNow ? ' bad' : '');
+    // arestas
+    edges.forEach((p, i) => {
+      let visible = false, st = 'pending';
+      if (!hold && a.filled > 0) {
+        if (a.edges.includes(i) && !isClearing) { visible = true; st = badNow ? 'bad' : (local < (a.t1 || 0.55) && a.edges.length === 1 ? 'active' : (a.edges.length > 1 && badNow ? 'bad' : 'done')); }
+        else if (i < a.filled && !isClearing) { visible = true; st = 'pending'; }
+      }
+      styleEdge(p, st); p.style.opacity = visible ? 1 : 0;
+    });
+    // pacote
+    const t1 = a.t1 || 0.55;
+    if (!hold && a.edges.length && !isClearing && local < t1) {
+      const k = Math.min(a.edges.length - 1, Math.floor((local / t1) * a.edges.length));
+      const per = t1 / a.edges.length;
+      putPacket(packet, edges[a.edges[k]], (local - k * per) / per, badNow ? '#f87171' : '#38bdf8');
+    } else packet.style.opacity = 0;
+    // regras
+    DEP_RULES.forEach((r) => { ruleEls[r[0]].className = 'rule' + (hold || a.rules.includes(r[0]) ? ' hot' : ''); });
+    const key = hold ? 'hold' : 'd' + idx;
+    if (key !== lastPanelKey) { renderPainel(key, idx, hold); lastPanelKey = key; }
+    painel.style.opacity = hold ? 1 : (0.6 + 0.4 * clamp01(local / 0.22));
+  }
+  return { duration: TOTAL, frame };
+}
+
+/* =====================================================================
+ * CENA 6 — PIPELINE: GITHUB ACTIONS (CI) + DOCKER COMPOSE (INFRA)
+ * ===================================================================== */
+const PIPE_STEPS = [
+  { tit: 'git push origin main', sub: 'evento: push · pull_request · workflow_dispatch', dtit: 'Disparo do workflow', cls: 'violet', out: 'evento', outsub: 'push → GitHub Actions',
+    rows: [['gatilho', 'on: push (branches: [main]) · pull_request · workflow_dispatch', true], ['arquivo', '.github/workflows/ci.yml → job "contrato" no runner ubuntu-latest', true]] },
+  { tit: 'actions/checkout@v4', sub: 'código do repositório no runner', dtit: 'Checkout', cls: 'sky', out: 'ubuntu-latest', outsub: 'runner do GitHub Actions',
+    rows: [['step', '- uses: actions/checkout@v4', true], ['obs', 'traz o repositório versionado (código das 5 stacks, PL/SQL, docs, testes) para o runner']] },
+  { tit: 'setup: 5 runtimes', sub: 'PHP 8.4 · Node 22 · Python 3.12 · .NET 8 · Java 21', dtit: 'Preparação dos runtimes', cls: 'sky', out: '5 runtimes', outsub: 'PHP · Node · Python · .NET · Java',
+    rows: [['actions', 'shivammathur/setup-php@v2 (pdo_sqlite, sqlite3, mbstring) · actions/setup-node@v4 · actions/setup-python@v5', true], ['também', 'actions/setup-dotnet@v4 (8.0.x) · actions/setup-java@v4 (temurin 21)', true]] },
+  { tit: 'dependências', sub: 'pip faker/flask · npm express · jars · javac', dtit: 'Instalação de dependências', cls: 'sky', out: '~1–2 min', outsub: 'cache frio no runner',
+    rows: [['pip', 'python -m pip install faker flask', true], ['npm', 'cd apis/node && npm install --no-audit --no-fund   (express)', true], ['java', 'curl sqlite-jdbc-3.46.1.3.jar + gson-2.11.0.jar → javac -cp "lib/*" -d out Api.java', true]] },
+  { tit: 'python scripts/seed.py', sub: 'SQLite determinístico (seed 42)', dtit: 'Banco compartilhado', cls: 'violet', out: 'SQLite', outsub: 'mesmo arquivo para as 5 stacks',
+    rows: [['script', 'python scripts/seed.py → data/empresa.sqlite', true], ['dados', '84 funcionários · 89 dependentes · 6 departamentos · 14 cargos · 3 usuários · triggers', true], ['determinismo', 'Faker.seed(42) + random.Random(42) → o mesmo banco em qualquer lugar']] },
+  { tit: 'dotnet build -c Release', sub: 'ASP.NET Core 8 · Microsoft.Data.Sqlite', dtit: 'Build da stack .NET', cls: 'sky', out: '.NET 8', outsub: 'compilado com sucesso',
+    rows: [['step', 'dotnet build apis/dotnet -c Release -v q --nologo', true], ['saída', 'apis/dotnet/bin/Release/net8.0/FuncionariosLab (minimal API, porta 5080)']] },
+  { tit: 'sobe as 5 stacks', sub: 'php 8080 · node 3001 · flask 5000 · .NET 5080 · java 7070', dtit: 'Sobem as 5 APIs', cls: 'sky', out: '5 portas', outsub: '8080 · 3001 · 5000 · 5080 · 7070',
+    rows: [['background', 'php -S 127.0.0.1:8080 -t apis/php/public apis/php/public/index.php &', true], ['demais', 'node server.js & · python apis/python-flask/app.py & · FuncionariosLab & · java -cp "lib/*:out" Api &', true], ['aguarda', 'sleep 5 → health check nas 5 portas']] },
+  { tit: 'contract_test.py ×5', sub: '53 verificações × 5 stacks = 265 PASS', dtit: 'Contrato único nas 5 stacks', cls: 'green', out: '265 PASS', outsub: '53/53 em cada stack',
+    rows: [['loop', 'for url in 8080, 3001, 5000, 5080, 7070: python tests/contract_test.py "$url"', true], ['cobre', 'health/CORS · JWT/RBAC · 422 · dependentes · 409 · lixeira/restore · dashboard · auditoria · 404', true], ['resultado', '53/53 no PHP · 53/53 no Node · 53/53 no Flask · 53/53 no .NET · 53/53 no Java → 265 PASS']] },
+];
+const CONTAINERS = [
+  { nome: 'mysql', img: 'mysql:8.4', port: ':3306', extra: 'init: ./mysql-init/01_schema.sql' },
+  { nome: 'postgres', img: 'postgres:16-alpine', port: ':5432', extra: 'POSTGRES_DB=funcionarios_lab' },
+  { nome: 'mongo', img: 'mongo:7', port: ':27017', extra: 'documental (roadmap)' },
+  { nome: 'redis', img: 'redis:7-alpine', port: ':6379', extra: 'cache / rate limit (roadmap)' },
+  { nome: 'oracle', img: 'gvenzl/oracle-free', port: ':1521', extra: 'profile "oracle" · APP_USER LAB' },
+];
+
+function buildPipeline() {
+  const xs = [36, 332, 628, 924], y1 = 84, y2 = 204, W = 268, H = 84;
+  const pos = [...xs.map((x) => ({ x, y: y1 })), ...xs.map((x) => ({ x, y: y2 }))];
+  const dEdges = [
+    `M ${xs[0] + W} ${y1 + H / 2} L ${xs[1]} ${y1 + H / 2}`,
+    `M ${xs[1] + W} ${y1 + H / 2} L ${xs[2]} ${y1 + H / 2}`,
+    `M ${xs[2] + W} ${y1 + H / 2} L ${xs[3]} ${y1 + H / 2}`,
+    `M ${xs[3] + W / 2} ${y1 + H} V ${y1 + H + 16} Q ${xs[3] + W / 2} ${y1 + H + 22} ${xs[3] + W / 2 - 8} ${y1 + H + 22} H ${xs[0] + W / 2 + 8} Q ${xs[0] + W / 2} ${y1 + H + 22} ${xs[0] + W / 2} ${y1 + H + 28} V ${y2}`,
+    `M ${xs[0] + W} ${y2 + H / 2} L ${xs[1]} ${y2 + H / 2}`,
+    `M ${xs[1] + W} ${y2 + H / 2} L ${xs[2]} ${y2 + H / 2}`,
+    `M ${xs[2] + W} ${y2 + H / 2} L ${xs[3]} ${y2 + H / 2}`,
+  ];
+  stage.innerHTML = `${headerHtml('Pipeline: do git push ao 53/53 nas 5 stacks', 'GitHub Actions (.github/workflows/ci.yml) + infra docker-compose.yml', 'CI · entrega contínua')}
+    <svg id="edges" width="1280" height="720" style="position:absolute;left:0;top:0">${markers()}<g id="paths"></g><g id="packets"></g></svg>
+    <div id="cards"></div>
+    <div class="lane-tag" style="left:36px;top:306px">INFRA · docker-compose.yml — artefatos prontos (não executados nesta máquina)</div>
+    <div id="conts">${CONTAINERS.map((c, i) => `<div class="cont" id="cont${i}" style="left:${36 + i * 240}px;top:330px;width:228px;height:98px">
+        <div class="ct-name">${c.nome}</div><div class="ct-img">${c.img}</div><div class="ct-port">${c.port}</div>
+        <div class="ct-img" style="margin-top:5px">${c.extra}</div></div>`).join('')}</div>
+    <div id="painel" class="painel" style="top:446px;height:250px"></div>`;
+  const paths = dEdges.map((d) => { const p = svgEl('path', { d, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': 2, stroke: '#2a3a55', 'marker-end': 'url(#ar)' }); $('#paths').appendChild(p); return p; });
+  const packet = svgEl('circle', { r: 6.5, fill: '#38bdf8', filter: 'url(#glow)', opacity: 0 }); $('#packets').appendChild(packet);
+  $('#cards').innerHTML = PIPE_STEPS.map((s, i) => `<div class="card2 pending" id="pc${i}" style="left:${pos[i].x}px;top:${pos[i].y}px;width:${W}px;height:${H}px">
+      <div class="cnum">${i + 1}</div><div><div class="ctit">${s.tit}</div><div class="csub">${s.sub}</div></div></div>`).join('');
+  const cards = PIPE_STEPS.map((_, i) => document.getElementById('pc' + i));
+  const conts = CONTAINERS.map((_, i) => document.getElementById('cont' + i));
+  const painel = $('#painel');
+  function rowHtml(r) { return `<div class="prow"><span class="pkey">${r[0]}</span><span class="pval ${r[2] ? 'mono' : ''}">${r[1]}</span></div>`; }
+  function renderPainel(key, idx) {
+    if (key === 'hold') {
+      painel.innerHTML = `<div class="p-left"><div class="p-kicker">RESUMO</div>
+        <div class="p-title">Do push ao 53/53 nas 5 stacks — e a infra pronta para a VM</div>
+        ${[['ci', 'GitHub Actions (.github/workflows/ci.yml): setup dos 5 runtimes → deps → seed → build .NET → sobe as 5 stacks → contrato', true],
+           ['resultado', 'python tests/contract_test.py × 5 stacks → 265 PASS (53/53 em cada)', true],
+           ['infra', 'docker-compose.yml: MySQL 8.4 :3306 · Postgres 16 :5432 · Mongo 7 :27017 · Redis 7 :6379 · Oracle Free :1521 (profile oracle)', true],
+           ['artefatos', 'Oracle PL/SQL (db/oracle) e MySQL (spec/schema_mysql.sql) seguem o mesmo caminho na VM do centro']].map(rowHtml).join('')}
+      </div><div class="p-right green"><div class="p-outlabel" style="font-size:30px">265 PASS</div><div class="p-outsub">53/53 × 5 stacks<br>+ infra pronta para a VM</div></div>`;
+    } else if (key === 'infra') {
+      painel.innerHTML = `<div class="p-left"><div class="p-kicker">INFRA · ARTEFATO (não executado nesta máquina)</div>
+        <div class="p-title">docker-compose.yml — bancos opcionais e Oracle Free</div>
+        ${[['compose', 'docker compose -f infra/docker-compose.yml up -d mysql postgres mongo redis', true],
+           ['oracle', 'docker compose -f infra/docker-compose.yml --profile oracle up -d oracle → gvenzl/oracle-free:23-slim · APP_USER=LAB', true],
+           ['status', 'daemon do Docker estava parado nesta máquina → compose/Dockerfiles ficam como artefatos prontos para rodar na VM']].map(rowHtml).join('')}
+      </div><div class="p-right amber"><div class="p-outlabel" style="font-size:26px">artefato</div><div class="p-outsub">pronto para a VM<br>não executado aqui</div></div>`;
+    } else {
+      const s = PIPE_STEPS[idx];
+      painel.innerHTML = `<div class="p-left"><div class="p-kicker">ETAPA ${idx + 1} / ${PIPE_STEPS.length}</div><div class="p-title">${s.dtit}</div>${s.rows.map(rowHtml).join('')}</div>
+        <div class="p-right ${s.cls}"><div class="p-outlabel">${s.out}</div><div class="p-outsub">${s.outsub}</div></div>`;
+    }
+  }
+  const D = 1.15, TRAVEL = 0.32, INFRA_T = 2.2, HOLD = 1.4, N = PIPE_STEPS.length;
+  const CI_END = N * D, INFRA_END = CI_END + INFRA_T, TOTAL = INFRA_END + HOLD;
+  let lastKey = '';
+  function frame(t) {
+    const hold = t >= INFRA_END;
+    const infra = !hold && t >= CI_END;
+    const idx = (infra || hold) ? N - 1 : Math.floor(t / D);
+    const local = infra ? t - CI_END : (hold ? 0 : t - idx * D);
+    cards.forEach((c, i) => {
+      const st = (hold || infra || i < idx) ? 'done' : (i === idx ? 'active' : 'pending');
+      c.className = 'card2 ' + st;
+      c.querySelector('.cnum').textContent = st === 'done' ? '✓' : String(i + 1);
+    });
+    paths.forEach((p, e) => {
+      const st = (hold || infra) ? 'done' : (e < idx - 1 ? 'done' : e === idx - 1 ? 'active' : 'pending');
+      styleEdge(p, st);
+    });
+    if (!hold && !infra && idx >= 1 && local < TRAVEL + 0.04) putPacket(packet, paths[idx - 1], local / TRAVEL, '#38bdf8');
+    else packet.style.opacity = 0;
+    let j = -1;
+    if (infra) j = Math.min(CONTAINERS.length - 1, Math.floor(local / (INFRA_T / CONTAINERS.length)));
+    conts.forEach((c, i) => { c.className = 'cont' + ((hold || i === j) ? ' on' : ''); });
+    const key = hold ? 'hold' : infra ? 'infra' : 's' + idx;
+    if (key !== lastKey) { renderPainel(key, idx); lastKey = key; }
+    painel.style.opacity = hold ? 1 : (infra ? 1 : (0.6 + 0.4 * clamp01(local / 0.2)));
+  }
+  return { duration: TOTAL, frame };
+}
+
 /* ===================================================================== */
-const SCENES = { fluxo: buildFluxo, stacks: buildStacks, ciclo: buildCiclo };
+const SCENES = { fluxo: buildFluxo, stacks: buildStacks, ciclo: buildCiclo, er: buildEr, dependentes: buildDependentes, pipeline: buildPipeline };
 const params = new URLSearchParams(location.search);
 const sceneName = params.get('scene') || 'fluxo';
 const sc = SCENES[sceneName]();

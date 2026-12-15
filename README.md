@@ -59,9 +59,11 @@ Os 5 backends leem/escrevem o **mesmo arquivo** `data/empresa.sqlite` (**84 func
 
 **SPA (stack PHP):** login com credenciais de demonstração, dashboard com 6 KPIs + 4 gráficos (Chart.js), listagem com filtros/ordenação/paginação/seleção em lote (checkbox — como no wireframe, “Selecionado”), modal de inclusão/edição com validação e máscaras, CEP → ViaCEP, modal de detalhe com **dependentes (CRUD completo)** e **histórico de auditoria**, lixeira com restauração, auditoria, tema claro/escuro, toasts, estados de carregando/vazio/erro. Extras da stack de referência: exportar CSV, importar CSV (com relatório de erros) e modelo CSV.
 
-## Diagramas animados (GIFs)
+## Diagramas animados (GIFs + MP4)
 
-Gerados de forma reproduzível por `tools/animacao/build_all.ps1` (cena determinística em HTML/SVG → captura quadro a quadro no Edge headless via DevTools Protocol → GIF com Pillow).
+Gerados de forma reproduzível por `tools/animacao/build_all.ps1` (cena determinística em HTML/SVG → captura quadro a quadro no Edge headless via DevTools Protocol → GIF com Pillow e MP4 H.264 via ffmpeg do `imageio-ffmpeg`). Cada diagrama também está disponível em **MP4** (vídeo de 1280×720 a 15 fps, para baixar e usar na apresentação offline):
+
+`docs/diagramas/` → `fluxo-requisicao.mp4` · `multi-stack.mp4` · `ciclo-vida.mp4` · `modelo-er.mp4` · `dependentes.mp4` · `pipeline-ci.mp4`
 
 ### 1. Fluxo completo de uma requisição — `POST /api/v1/funcionarios`
 
@@ -74,6 +76,18 @@ Gerados de forma reproduzível por `tools/animacao/build_all.ps1` (cena determin
 ### 3. Ciclo de vida do registro e regras de negócio
 
 ![Ciclo de vida do registro](docs/diagramas/ciclo-vida.gif)
+
+### 4. Modelo de dados (ER) — relacionamentos e triggers acendendo
+
+![Modelo de dados ER](docs/diagramas/modelo-er.gif)
+
+### 5. Dependentes — relação 1 : N na prática
+
+![Dependentes — relação 1:N](docs/diagramas/dependentes.gif)
+
+### 6. Pipeline: GitHub Actions (CI) + Docker Compose (infra)
+
+![Pipeline CI + infra](docs/diagramas/pipeline-ci.gif)
 
 ## Estrutura do repositório
 
@@ -96,9 +110,9 @@ funcionarios-lab/
 │  └─ ui_smoke.js        # smoke da SPA via Edge headless/DevTools Protocol (login, dashboard, lista, busca, seleção, detalhe)
 ├─ infra/             # docker-compose.yml (MySQL, Postgres, Mongo, Redis, Oracle) + init
 ├─ docs/              # apresentacao.md, arquitetura.md, dominio.md, cobertura-conhecimentos.md, ambiente-vm.md
-│  ├─ diagramas/      # fluxo-requisicao.gif, multi-stack.gif, ciclo-vida.gif
+│  ├─ diagramas/      # 6 diagramas animados: *.gif (README/docs) e *.mp4 (vídeo H.264)
 │  └─ screenshots/    # dashboard.png, detalhe-dependentes.png
-├─ tools/animacao/    # animacao.html + capture.js + build_gifs.py + build_all.ps1 (gera os GIFs)
+├─ tools/animacao/    # animacao.html + capture.js + build_gifs.py + build_mp4.py + build_all.ps1 (gera GIFs e MP4s)
 ├─ .github/workflows/ci.yml # matriz: sobe as 5 stacks e roda o contrato
 └─ data/empresa.sqlite # gerado pelo seed (ignorado no git)
 ```

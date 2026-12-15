@@ -39,7 +39,7 @@ flowchart TB
   SQLITE -. "mesmo domínio" .-> MYSQL & ORACLE
 ```
 
-> Versões animadas (GIF) destes diagramas: `docs/diagramas/fluxo-requisicao.gif`, `multi-stack.gif` e `ciclo-vida.gif` — geradas por `tools/animacao/build_all.ps1` (ver `tools/animacao/README.md`).
+> Versões animadas (GIF e MP4) destes diagramas em `docs/diagramas/`: `fluxo-requisicao`, `multi-stack`, `ciclo-vida`, `modelo-er`, `dependentes` e `pipeline-ci` — geradas por `tools/animacao/build_all.ps1` (ver `tools/animacao/README.md`).
 
 ## 3. Fluxo de uma requisição
 
